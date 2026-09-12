@@ -1,5 +1,6 @@
 ---
 // The black-box problem. Short, sharp, no fear-mongering.
+import rules from "../data/rules.json";
 ---
 
 <section class="border-b border-edge-soft bg-void py-20 sm:py-28">
@@ -65,9 +66,18 @@
               Gargantua
             </p>
             <p class="mt-4 font-mono text-[2.25rem] font-semibold leading-none text-ink tabular-nums">
-              287
+              {rules.total}
             </p>
-            <p class="t-caption mt-2">rules, each one auditable</p>
+            <p class="t-caption mt-2">
+              rules in the current build,
+              <a
+                href={rules.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent transition-colors hover:text-accent-bright"
+                >all public on GitHub</a
+              >
+            </p>
             <ul class="mt-5 space-y-2.5">
               {
                 ["Every item names its rule.", "Rating set before any UI sees it.", "Trash-first, with an audit log."].map(

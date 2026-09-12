@@ -3,6 +3,7 @@
 // hand-built rows showing per-item classification, paths, and provenance.
 import { Image } from "astro:assets";
 import deepclean from "../assets/screenshots/deepclean.png";
+import rules from "../data/rules.json";
 
 const tiers = [
   {
@@ -30,36 +31,36 @@ const rows = [
     tier: "safe",
     selected: true,
     name: "Xcode DerivedData",
-    why: "Build intermediates Xcode regenerates on the next compile.",
+    why: "Build intermediates and indexes. Rebuilt automatically on next build.",
     path: "~/Library/Developer/Xcode/DerivedData",
     size: "18.4 GB",
     confidence: 98,
-    rule: "developer/xcode.yaml",
-    commit: "a7c19e4",
+    rule: "cleanup/developer/xcode.yaml",
   },
   {
     tier: "review",
     selected: false,
-    name: "Slack cached workspace data",
-    why: "Re-downloads on launch, but holds offline messages until you reconnect.",
-    path: "~/Library/Application Support/Slack/Cache",
-    size: "1.2 GB",
-    confidence: 71,
-    rule: "apps/slack.yaml",
-    commit: "3f0b2da",
+    name: "Go Binaries",
+    why: "Binaries installed via 'go install'. Restored by reinstalling each tool.",
+    path: "~/go/bin",
+    size: "412 MB",
+    confidence: 60,
+    rule: "cleanup/developer/go.yaml",
   },
   {
     tier: "protected",
     selected: false,
-    name: "Login keychain",
-    why: "Credential store. A bundled protected-roots policy blocks removal regardless of any rule.",
-    path: "~/Library/Keychains/login.keychain-db",
-    size: "4.1 MB",
-    confidence: 100,
-    rule: "safety_policy/protected_roots.yaml",
-    commit: "locked",
+    name: "MobileSync Device Backups",
+    why: "Local iPhone and iPad backups can contain irreplaceable user data. Gargantua must not treat them as cleanup.",
+    path: "~/Library/Application Support/MobileSync/Backup",
+    size: "27.9 GB",
+    confidence: 96,
+    rule: "cleanup/system/mobile_installers.yaml",
   },
 ];
+// The names, explanations, ratings, and confidence scores above are copied
+// verbatim from the rule files. Sizes are from one machine and will differ on yours.
+const ruleUrl = (rule: string) => `${rules.repo}/blob/${rules.commit}/rules/${rule}`;
 
 function tint(color: string, pct: number) {
   return `color-mix(in oklab, ${color} ${pct}%, transparent)`;
@@ -74,7 +75,7 @@ const tierColor: Record<string, string> = {
 <section id="trust" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
   <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
     <div class="reveal max-w-[44ch]">
-      <h2 class="t-display">Three ratings, decided before you see a thing.</h2>
+      <h2 class="t-display">Every file gets one of three ratings.</h2>
       <p class="t-body-lg mt-5">
         Every finding is graded <span class="text-ink">safe</span>,
         <span class="text-ink">review</span>, or
@@ -128,7 +129,8 @@ const tierColor: Record<string, string> = {
 
     <p class="reveal t-body mt-10 measure" style="--reveal-delay: 120ms">
       Open a group and every item carries its own evidence: the rule it came from,
-      its upstream commit, the exact path and size, and a confidence score.
+      the commit it shipped at, the exact path and size, and a confidence score.
+      The three rows below are real rules; click one to read it on GitHub.
     </p>
 
     <!-- the scan table -->
@@ -145,7 +147,7 @@ const tierColor: Record<string, string> = {
         <span
           class="ml-auto whitespace-nowrap rounded-md bg-surface-3 px-2.5 py-1 font-mono text-[0.75rem] tabular-nums text-ink-2"
         >
-          19.6 GB selected
+          18.4 GB selected
         </span>
       </div>
 
@@ -200,7 +202,13 @@ const tierColor: Record<string, string> = {
                   <code class="t-mono-path truncate" title={row.path}>
                     {row.path}
                   </code>
-                  <span class="inline-flex items-center gap-1.5 rounded bg-surface-2 px-2 py-0.5 t-caption font-mono text-ink-3">
+                  <a
+                    href={ruleUrl(row.rule)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded bg-surface-2 px-2 py-0.5 t-caption font-mono text-ink-3 transition-colors hover:text-ink"
+                    title="Open this rule at the bundled commit on GitHub"
+                  >
                     <svg
                       width="11"
                       height="11"
@@ -215,9 +223,9 @@ const tierColor: Record<string, string> = {
                       <circle cx="12" cy="12" r="3" />
                       <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
                     </svg>
-                    {row.rule}
-                    <span class="text-ink-3">@{row.commit}</span>
-                  </span>
+                    {row.rule.split("/").slice(1).join("/")}
+                    <span class="text-ink-4">@{rules.shortCommit}</span>
+                  </a>
                 </div>
               </div>
 

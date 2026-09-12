@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/inceptyon-labs/gargantua-rules",
+  "commit": "5e75aa72e9766bc774f1060e211677a09d0cdef1",
+  "shortCommit": "5e75aa7",
+  "syncedAt": "2026-06-14",
+  "cleanup": 287,
+  "uninstall": 91,
+  "command": 4,
+  "total": 382
+}

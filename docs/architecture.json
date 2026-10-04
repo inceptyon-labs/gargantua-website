@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Gargantua Website Overview",
+    "output": ".archify/architecture-gargantua-website-overview-20261003-200735/gargantua-website-overview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:inceptyon-labs/gargantua-website.git",
+      "link_mode": "local-only",
+      "revision": "ad4185dca17f12665af8566f3c21aa3801e7e58b"
+    }
+  },
+  "components": [
+    {
+      "id": "manifest",
+      "type": "external",
+      "label": "App rules manifest",
+      "sublabel": "rules-sync.json",
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "scripts/sync-rules.mjs",
+          "line": 8,
+          "end_line": 11,
+          "label": "Manifest path"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "sync-rules script",
+      "sublabel": "npm run sync-rules",
+      "pos": [
+        270,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "scripts/sync-rules.mjs",
+          "line": 14,
+          "end_line": 24,
+          "label": "Reads, writes JSON"
+        },
+        {
+          "path": "package.json",
+          "line": 11,
+          "label": "npm script"
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "database",
+      "label": "rules.json",
+      "sublabel": "committed rule counts",
+      "pos": [
+        500,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/data/rules.json",
+          "line": 1,
+          "end_line": 10,
+          "label": "Counts and commit"
+        },
+        {
+          "path": "scripts/sync-rules.mjs",
+          "line": 24,
+          "label": "Written here"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "type": "frontend",
+      "label": "Astro page + sections",
+      "sublabel": "index, Base, 11 sections",
+      "pos": [
+        730,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/pages/index.astro",
+          "line": 1,
+          "end_line": 34,
+          "label": "Page composition"
+        },
+        {
+          "path": "src/layouts/Base.astro",
+          "line": 1,
+          "end_line": 45,
+          "label": "Layout and meta"
+        },
+        {
+          "path": "src/components/Problem.astro",
+          "line": 3,
+          "label": "Imports rules.json"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "label": "Astro 5 + Tailwind 4",
+      "sublabel": "astro build to dist/",
+      "pos": [
+        960,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "astro.config.mjs",
+          "line": 1,
+          "end_line": 9,
+          "label": "Config and plugin"
+        },
+        {
+          "path": "package.json",
+          "line": 8,
+          "label": "build script"
+        }
+      ]
+    },
+    {
+      "id": "visitor",
+      "type": "external",
+      "label": "Visitor",
+      "sublabel": "browser, no account",
+      "pos": [
+        730,
+        250
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/layouts/Base.astro",
+          "line": 17,
+          "end_line": 45,
+          "label": "Anonymous page, no login"
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "type": "cloud",
+      "label": "Static host",
+      "sublabel": "gargantua.inceptyon.io",
+      "pos": [
+        960,
+        250
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "astro.config.mjs",
+          "line": 5,
+          "label": "Site URL"
+        },
+        {
+          "path": "public/_headers",
+          "line": 1,
+          "end_line": 5,
+          "label": "Cache headers"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Rendered page",
+      "sublabel": "static HTML + CSS",
+      "pos": [
+        1190,
+        250
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/layouts/Base.astro",
+          "line": 17,
+          "end_line": 45,
+          "label": "Document shell"
+        },
+        {
+          "path": "src/pages/index.astro",
+          "line": 18,
+          "end_line": 34,
+          "label": "Sections"
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "type": "frontend",
+      "label": "Client scripts",
+      "sublabel": "copy, nav, reveal, WebGL",
+      "pos": [
+        1190,
+        400
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/components/Hero.astro",
+          "line": 94,
+          "end_line": 96,
+          "label": "Hero script"
+        },
+        {
+          "path": "src/scripts/accretion-renderer.ts",
+          "line": 77,
+          "end_line": 81,
+          "label": "WebGL renderer"
+        },
+        {
+          "path": "src/components/CopyCommand.astro",
+          "line": 68,
+          "end_line": 76,
+          "label": "Clipboard copy"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "type": "external",
+      "label": "GitHub",
+      "sublabel": "app, rules, releases",
+      "pos": [
+        1190,
+        70
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/components/Footer.astro",
+          "line": 8,
+          "end_line": 11,
+          "label": "Outbound links"
+        },
+        {
+          "path": "src/components/TrustTiers.astro",
+          "line": 63,
+          "label": "Rule blob URLs"
+        }
+      ]
+    },
+    {
+      "id": "brew",
+      "type": "external",
+      "label": "Homebrew tap",
+      "sublabel": "inceptyon-labs/tap",
+      "pos": [
+        1420,
+        250
+      ],
+      "size": [
+        150,
+        62
+      ],
+      "sources": [
+        {
+          "path": "src/components/Hero.astro",
+          "line": 21,
+          "label": "Install command"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "This repo: build time",
+      "wraps": [
+        "sync",
+        "rules",
+        "source",
+        "build"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Visitor device: untrusted runtime",
+      "wraps": [
+        "browser",
+        "scripts"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "manifest-to-sync",
+      "from": "manifest",
+      "to": "sync",
+      "label": "read",
+      "variant": "dashed"
+    },
+    {
+      "id": "sync-to-rules",
+      "from": "sync",
+      "to": "rules",
+      "label": "write"
+    },
+    {
+      "id": "rules-to-source",
+      "from": "rules",
+      "to": "source",
+      "label": "import"
+    },
+    {
+      "id": "source-to-build",
+      "from": "source",
+      "to": "build",
+      "label": "compile"
+    },
+    {
+      "id": "build-to-host",
+      "from": "build",
+      "to": "host",
+      "label": "dist/ output",
+      "variant": "dashed"
+    },
+    {
+      "id": "visitor-to-host",
+      "from": "visitor",
+      "to": "host",
+      "label": "HTTPS GET /",
+      "variant": "emphasis"
+    },
+    {
+      "id": "host-to-browser",
+      "from": "host",
+      "to": "browser",
+      "label": "static files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "browser-to-scripts",
+      "from": "browser",
+      "to": "scripts",
+      "label": "runs"
+    },
+    {
+      "id": "browser-to-github",
+      "from": "browser",
+      "to": "github",
+      "label": "links out",
+      "variant": "dashed"
+    },
+    {
+      "id": "browser-to-brew",
+      "from": "browser",
+      "to": "brew",
+      "label": "brew cmd",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary path",
+      "items": [
+        "Visitor requests / over HTTPS",
+        "Static host returns prebuilt HTML, CSS and JS",
+        "Browser renders the page and runs small scripts",
+        "No server code, API, database or auth in this repo"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Build time",
+      "items": [
+        "rules.json is synced by hand from the app manifest",
+        "Rule counts and commit link are baked in at build",
+        "Host provider and deploy step are not defined in the repo",
+        "pre-commit hook runs gitleaks on staged changes"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Client scripts",
+      "items": [
+        "CopyCommand writes brew command to the clipboard",
+        "Hero WebGL accretion renderer with a pause control",
+        "Nav menu and scroll reveal, skipped on deep links",
+        "Reduced-motion users get the static page"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trust boundaries",
+      "items": [
+        "Site is public and anonymous, no cookies or login",
+        "Telemetry-free claim: no analytics code in src",
+        "Actual install and purchase happen on GitHub and Homebrew"
+      ]
+    }
+  ]
+}

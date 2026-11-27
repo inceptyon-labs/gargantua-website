@@ -1,0 +1,65 @@
+# Gargantua
+
+> A native macOS cleaner for developers by Inceptyon Labs LLC. Every file it flags traces to a named, public rule rated safe, review, or protected. Open source (AGPL-3.0), telemetry-free, and drivable by AI agents over a local MCP server. Apple Silicon, macOS 14+.
+
+## Product facts
+
+- **Name:** Gargantua
+- **Publisher:** Inceptyon Labs LLC
+- **Platform:** macOS 14 Sonoma or later, Apple Silicon (M1 or newer)
+- **License:** AGPL-3.0
+- **Install:** `brew install --cask inceptyon-labs/tap/gargantua`
+- **Source:** https://github.com/inceptyon-labs/gargantua
+- **Rules:** https://github.com/inceptyon-labs/gargantua-rules (public, versioned YAML ruleset)
+- **Telemetry:** none
+
+## Pricing
+
+- **Build from source:** free forever. `swift build` produces a fully unlocked binary with every feature.
+- **Prebuilt app:** scans are always free. A one-time license ($29, $19 at launch pricing) unlocks one-click execution of destructive cleanups in the signed, notarized build with Sparkle auto-updates and scheduled background scans.
+
+## Safety model
+
+- Every finding carries its rule, the commit that rule shipped at, the exact path and size, and a confidence score.
+- **Safe:** disposable and regenerates on demand; preselected.
+- **Review:** may hold state worth checking; shown and explained, never auto-selected.
+- **Protected:** system impact or data-loss risk; destructive flows reject it outright.
+- A bundled protected-roots policy blocks cleanup at sensitive locations regardless of any rule.
+- AI can explain a rating but never lower it.
+- Cleanup moves files to the Trash first, and every destructive attempt is written to an audit log.
+
+## Features
+
+- **Deep Clean:** caches, logs, temp files, Trash, installers, language build caches
+- **Dev Purge:** a scan locked to developer artifacts
+- **Developer Tools:** tool-native cleanup for Homebrew, Docker, Xcode simulators, pnpm, Go, and Cargo (runs each tool's own commands)
+- **Smart Uninstaller:** removes an app plus its launch agents, preferences, and support files
+- **Duplicate Finder** (fclones), **File Health** (czkawka), **File Organizer**, **Disk Explorer** treemap
+- **Background Items:** audit launch agents, daemons, and login items
+- **Processes**, **AI Models** storage review, **Scheduled Scans** via launchd
+
+## AI explanations
+
+- **Template (default):** plain-language explanations from rule metadata; no model, no network.
+- **Local MLX (opt-in):** a small Llama model on Apple Silicon, about 700 MB.
+- **Cloud (opt-in):** bring your own Anthropic key, stored in the macOS Keychain. Sends paths, sizes, and classifications only, with a monthly spend cap.
+- **Claude Code agent (opt-in):** hand a scan to the Claude Code CLI; read-only tools by default.
+
+## MCP server
+
+Gargantua runs a local Model Context Protocol server that Claude, Claude Code, or Cursor can connect to.
+
+- Read-only tools, always available: `scan_status`, `list_findings`, `explain_rule`, `preview_cleanup`
+- Destructive tools, gated by an explicit grant, bearer-token auth, and per-client rate limits: `run_cleanup`, `empty_trash`
+- Protected paths are rejected before any tool runs.
+- Docs: https://github.com/inceptyon-labs/gargantua#mcp-server
+
+## Links
+
+- [Home](https://gargantua.inceptyon.io/): product overview, safety model, features, pricing, FAQ
+- [Releases and DMG downloads](https://github.com/inceptyon-labs/gargantua/releases)
+- [Safety model](https://github.com/inceptyon-labs/gargantua#safety-model)
+- [Changelog](https://github.com/inceptyon-labs/gargantua/blob/main/CHANGELOG.md)
+- [Contributing](https://github.com/inceptyon-labs/gargantua/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/inceptyon-labs/gargantua/blob/main/SECURITY.md)
+- Publisher: Inceptyon Labs LLC, https://inceptyon.io

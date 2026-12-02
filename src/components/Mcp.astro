@@ -2,8 +2,8 @@
 // The genuinely-unique feature: agent automation over MCP, with segregated
 // read-only and destructive registries and a hard protected-reject.
 
-const readOnly = ["scan_status", "list_findings", "explain_rule", "preview_cleanup"];
-const destructive = ["run_cleanup", "empty_trash"];
+const readOnly = ["scan", "analyze", "explain", "status", "list_profiles", "list_background_items", "list_app_updates"];
+const destructive = ["clean"];
 ---
 
 <section class="border-b border-edge-soft bg-void py-20 sm:py-28">
@@ -18,8 +18,10 @@ const destructive = ["run_cleanup", "empty_trash"];
         </p>
         <p class="t-body mt-4 measure">
           The catch that makes it safe: tools are split into two registries.
-          Read-only calls are always available. Destructive calls require an
-          explicit grant, bearer-token auth, and per-client rate limits, and a
+          Read-only calls are always available, and <span class="font-mono text-[0.9em] text-ink-2">scan</span>
+          is always a dry run. <span class="font-mono text-[0.9em] text-ink-2">clean</span> takes only item IDs
+          from a prior scan, posts a notification you can cancel before anything
+          moves, is rate limited, and sends review items to the Trash only. A
           <span class="text-protected">protected</span> item is rejected before the
           tool ever runs.
         </p>
@@ -73,7 +75,7 @@ const destructive = ["run_cleanup", "empty_trash"];
 
             <div class="rounded-md border border-edge-soft bg-surface-2 px-3.5 py-2.5">
               <p class="text-ink-3">
-                <span class="text-safe">→ preview_cleanup</span>(profile: "dev-purge")
+                <span class="text-safe">→ scan</span>(profile: "devPurge")
               </p>
               <p class="mt-1.5 text-ink-2">
                 12 findings · <span class="text-ink">18.4 GB</span> reclaimable ·
@@ -83,7 +85,7 @@ const destructive = ["run_cleanup", "empty_trash"];
 
             <div class="rounded-md border border-edge-soft bg-surface-2 px-3.5 py-2.5">
               <p class="text-ink-3">
-                <span class="text-review">→ run_cleanup</span>(scope: "dev-purge", confirm: true)
+                <span class="text-review">→ clean</span>(item_ids: [12 ids], confirm: true)
               </p>
               <p class="mt-1.5 text-ink-2">
                 ✓ 18.4 GB moved to Trash · audit record written
@@ -95,7 +97,7 @@ const destructive = ["run_cleanup", "empty_trash"];
               style="border-color: color-mix(in oklab, var(--color-protected) 40%, transparent); background: color-mix(in oklab, var(--color-protected) 9%, transparent)"
             >
               <p class="text-ink-3">
-                <span class="text-protected">→ run_cleanup</span>(path: "~/Library/Keychains")
+                <span class="text-protected">→ clean</span>(item_ids: [id of ~/Library/Keychains], confirm: true)
               </p>
               <p class="mt-1.5 text-protected">
                 ✗ rejected · path is <span class="font-semibold">protected</span>, not removable by any caller

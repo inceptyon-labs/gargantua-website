@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import duplicatefinder from "../assets/screenshots/duplicatefinder.png";
+import appupdates from "../assets/screenshots/appupdates.png";
 import diskexplorer from "../assets/screenshots/diskexplorer.png";
 import backgrounditems from "../assets/screenshots/backgrounditems.png";
 
@@ -90,20 +90,20 @@ const modules = [
 
 const shots = [
   {
-    src: duplicatefinder,
-    alt: "Gargantua's Duplicate Finder, ready to group duplicate files across scan roots with nothing selected by default",
-    title: "Duplicate Finder",
-    caption: "Group duplicate bytes across your filesystem.",
+    src: appupdates,
+    alt: "Gargantua's App Updates list: installed apps with their current and new versions, where each update comes from, and an Update All button",
+    title: "App Updates",
+    caption: "See what's out of date. Update one or all.",
   },
   {
     src: diskexplorer,
-    alt: "Gargantua's Disk Explorer, an interactive treemap of folder sizes across the home directory",
+    alt: "Gargantua's Disk Explorer showing the Homebrew folder as a treemap: Cellar 6.6 GB, share 4.0 GB, Caskroom 3.0 GB",
     title: "Disk Explorer",
     caption: "Trace where bytes accrete in your filesystem.",
   },
   {
     src: backgrounditems,
-    alt: "Gargantua's Background Items view for scanning launch agents, daemons, and login items",
+    alt: "Gargantua's Background Items list filtered to one vendor, with each item's signer, schedule, file path, and review rating",
     title: "Background Items",
     caption: "Trace what starts itself, then decide what to trust.",
   },

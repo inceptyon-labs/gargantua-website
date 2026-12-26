@@ -67,4 +67,5 @@ Gargantua runs a local Model Context Protocol server that Claude, Claude Code, o
 - [Changelog](https://github.com/inceptyon-labs/gargantua/blob/main/CHANGELOG.md)
 - [Contributing](https://github.com/inceptyon-labs/gargantua/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/inceptyon-labs/gargantua/blob/main/SECURITY.md)
+- [Privacy policy](https://github.com/inceptyon-labs/gargantua/blob/main/PRIVACY.md)
 - Publisher: Inceptyon Labs LLC, https://inceptyon.io

@@ -1,120 +1,70 @@
 ---
-const tools = ["Docker", "Homebrew", "Xcode", "npm", "pnpm", "Yarn", "Go", "Cargo"];
-
-const toolCommands = [
-  { cmd: "docker system df --format json", note: "parse, don't guess" },
-  { cmd: "xcrun simctl delete unavailable", note: null },
-  { cmd: "pnpm store prune", note: null },
-  { cmd: "go clean -cache", note: null },
-  { cmd: "go clean -modcache", note: null },
-];
-
-const smallFeatures = [
+// Commands and descriptions match DeveloperToolCleanupOperation+Metadata.swift
+// in the app repo.
+const tools = [
   {
-    title: "Local-first, telemetry-free",
-    body: "The default explainer needs no network and no model. Optional local MLX inference runs entirely on Apple Silicon.",
-    icon: `<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>`,
+    name: "Homebrew",
+    commands: [
+      ["brew cleanup", "Old formula versions"],
+      ["brew autoremove", "Dependencies no installed formula needs"],
+    ],
   },
   {
-    title: "Trash-first, fully audited",
-    body: "Cleanup prefers the Trash over permanent delete, and every destructive attempt writes a record to an audit log you can read.",
-    icon: `<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>`,
+    name: "Docker",
+    commands: [
+      ["docker image prune --force", "Dangling images"],
+      ["docker builder prune --force", "Build cache"],
+    ],
   },
   {
-    title: "Community-reviewed rules",
-    body: "Cleanup logic is a public, versioned ruleset, not a vendor secret. Each bundled rule records the exact upstream commit it shipped from.",
-    icon: `<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>`,
+    name: "Xcode",
+    commands: [["xcrun simctl delete unavailable", "Simulators whose runtime is gone"]],
+  },
+  { name: "npm", commands: [["npm cache clean --force", "The package cache"]] },
+  { name: "pnpm", commands: [["pnpm store prune", "Packages no project references"]] },
+  { name: "Yarn", commands: [["yarn cache clean", "The global package cache"]] },
+  {
+    name: "Go",
+    commands: [
+      ["go clean -cache", "Compiled packages"],
+      ["go clean -modcache", "Downloaded modules"],
+    ],
   },
 ];
 ---
 
-<section id="difference" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
-  <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <div class="reveal max-w-[46ch]">
-      <h2 class="t-display">
-        Built for a developer's Mac.
-      </h2>
+<section class="border-b border-edge-soft bg-void-deep py-20 sm:py-28">
+  <div class="mx-auto grid max-w-[1180px] gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.45fr]">
+    <div>
+      <h2 class="t-display">It runs your tools’ own cleanup commands.</h2>
+      <p class="t-body-lg measure mt-5">
+        Docker and Homebrew know which of their files are still in use, so
+        Gargantua asks them instead of deleting their folders. You see a preview
+        first, and a command runs only when you confirm it.
+      </p>
+      <p class="t-body measure mt-4">
+        Cargo is the exception. Its cache cleanup command is still nightly-only,
+        so Gargantua removes the extracted registry sources and git checkouts
+        itself.
+      </p>
     </div>
 
-    <!-- wide feature: developer-native cleanup, paired with a real screenshot -->
-    <div
-      class="reveal mt-12 grid items-center gap-x-12 gap-y-8 overflow-hidden rounded-2xl border border-edge bg-surface-1 lg:grid-cols-[1fr_1.15fr]"
-      style="--reveal-delay: 80ms"
-    >
-      <div class="p-8 sm:p-10">
-        <h3 class="t-headline">Cleanup that speaks your toolchain</h3>
-        <p class="t-body mt-4 measure">
-          Gargantua doesn't blindly delete directories. For Docker, Homebrew,
-          Xcode, and your language toolchains, it runs each tool's own commands
-          and parses their output before it previews a single byte.
-        </p>
-        <ul class="mt-6 flex flex-wrap gap-2">
-          {
-            tools.map((tool) => (
-              <li class="rounded-md border border-edge-soft bg-surface-2 px-3 py-1.5 font-mono text-[0.8125rem] text-ink-2">
-                {tool}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div class="flex items-center border-t border-edge-soft p-6 sm:p-8 lg:border-l lg:border-t-0">
-        <div class="w-full overflow-hidden rounded-lg border border-edge bg-void-deep">
-          <div class="flex items-center gap-2 border-b border-edge-soft px-4 py-2.5">
-            <span class="flex gap-1.5" aria-hidden="true">
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-            </span>
-            <span class="t-caption font-mono">tool-native cleanup</span>
-          </div>
-          <div class="space-y-2 px-4 py-4 font-mono text-[0.8125rem] leading-relaxed">
-            {
-              toolCommands.map((c) => (
-                <div class="flex flex-wrap items-baseline gap-x-2">
-                  <span class="select-none text-accretion" aria-hidden="true">
-                    $
-                  </span>
-                  <code class="text-ink">{c.cmd}</code>
-                  {c.note && (
-                    <span class="text-ink-3"># {c.note}</span>
-                  )}
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- three guarantees, joined into one strip -->
-    <div
-      class="reveal mt-6 grid gap-px overflow-hidden rounded-2xl border border-edge bg-edge md:grid-cols-3"
-      style="--reveal-delay: 140ms"
-    >
+    <dl class="divide-y divide-edge-soft border-y border-edge-soft">
       {
-        smallFeatures.map((f) => (
-          <div class="bg-surface-1 p-7">
-            <div class="flex items-center gap-3">
-              <svg
-                class="shrink-0 text-ink-2"
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                set:html={f.icon}
-              />
-              <h3 class="t-title">{f.title}</h3>
-            </div>
-            <p class="t-body mt-3">{f.body}</p>
+        tools.map((tool) => (
+          <div class="grid gap-x-6 gap-y-1 py-3.5 sm:grid-cols-[5.5rem_1fr]">
+            <dt class="t-label leading-6">{tool.name}</dt>
+            <dd class="space-y-2 sm:space-y-1">
+              {tool.commands.map(([cmd, removes]) => (
+                <div class="grid gap-x-6 sm:grid-cols-2">
+                  <code class="font-mono text-[0.8125rem] leading-6 text-ink">{cmd}</code>
+                  <span class="t-body">{removes}</span>
+                </div>
+              ))}
+            </dd>
           </div>
         ))
       }
-    </div>
+    </dl>
   </div>
 </section>

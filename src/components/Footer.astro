@@ -40,7 +40,7 @@ const columns = [
       {
         columns.map((col) => (
           <nav aria-label={col.title}>
-            <h2 class="t-caption font-mono uppercase tracking-wide text-ink-3">
+            <h2 class="t-label">
               {col.title}
             </h2>
             <ul class="mt-4 space-y-2.5">
@@ -62,13 +62,8 @@ const columns = [
       }
     </div>
 
-    <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-edge-soft pt-6 sm:flex-row sm:items-center">
-      <p class="t-caption text-ink-3">
-        © 2026 Inceptyon Labs LLC. Released under AGPL-3.0.
-      </p>
-      <p class="t-caption font-mono text-ink-2">
-        Built for developers who read their own file paths.
-      </p>
-    </div>
+    <p class="t-caption mt-12 border-t border-edge-soft pt-6">
+      © 2026 Inceptyon Labs LLC. Released under AGPL-3.0.
+    </p>
   </div>
 </footer>

@@ -3,16 +3,16 @@
 // Native <details> accordion: accessible, progressive disclosure, no JS.
 const faqs = [
   {
-    q: "Is it actually free, or is that a trial?",
-    a: "Building from source is free forever under AGPL-3.0, and that binary is fully unlocked, no trial, no nag. The prebuilt app starts with a 14-day trial of everything. After that, scans stay free and the $19 one-time license unlocks cleanups and App Updater installs.",
+    q: "Is it free, or is that a trial?",
+    a: "Building from source is free forever under AGPL-3.0, and that binary is fully unlocked. The prebuilt app starts with a 14-day trial of everything. After that, scans stay free and the $19 one-time license unlocks cleanups and App Updater installs.",
   },
   {
-    q: "What does the cloud AI actually send?",
-    a: "Nothing, unless you turn it on. The default explainer is rule-based and needs no network. If you enable cloud AI with your own key (stored in the macOS Keychain), it sends each finding's name, path, size, dates, and rule details to the provider you picked. File-content snippets stay off until you flip an explicit toggle, and they are capped at 4 KB. Text that looks like a token or key is masked before anything is sent. Anthropic usage has a hard monthly spend cap; other providers bill you directly.",
+    q: "What does the cloud AI send?",
+    a: "Nothing, unless you turn it on. The default explainer is rule-based and needs no network. If you enable cloud AI with your own key (stored in the macOS Keychain), it sends each finding's name, path, size, dates, and rule details to the provider you picked. File-content snippets stay off until you turn them on, and they are capped at 4 KB. Text that looks like a token or key is masked before anything is sent. Anthropic usage has a hard monthly spend cap; other providers bill you directly.",
   },
   {
     q: "Can it delete something it shouldn't?",
-    a: "The trust layer is built to stop exactly that. A bundled protected-roots policy hard-blocks cleanup at sensitive locations regardless of any rule, and no model, local or cloud, can lower a rating. Findings in use by a running process or launchd job are held for review. Cleanup prefers the Trash over permanent delete, and every destructive attempt is written to an audit log.",
+    a: "A bundled protected-roots policy hard-blocks cleanup at sensitive locations regardless of any rule, and no model, local or cloud, can lower a rating. Findings in use by a running process or launchd job are held for review. Cleanup prefers the Trash over permanent delete, and cleanups are written to an audit log. Items you trash by hand in Disk Explorer are not.",
   },
   {
     q: "How do I uninstall it?",
@@ -38,16 +38,13 @@ function renderAnswer(text: string) {
 
 <section id="faq" class="border-b border-edge-soft bg-void py-20 sm:py-28">
   <div class="mx-auto max-w-[820px] px-5 sm:px-8">
-    <div class="reveal">
-      <h2 class="t-display">Before you install</h2>
-    </div>
+    <h2 class="t-display">Before you install</h2>
 
-    <div class="reveal mt-10 overflow-hidden rounded-2xl border border-edge bg-edge" style="--reveal-delay: 80ms">
-      <div class="grid gap-px">
+    <div class="mt-10 divide-y divide-edge border-y border-edge">
         {
           faqs.map((faq) => (
-            <details class="faq-item group bg-surface-1">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5">
+            <details class="faq-item">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
                 <span class="t-title pr-2">{faq.q}</span>
                 <svg
                   class="faq-chevron shrink-0 text-ink-3 transition-transform duration-300"
@@ -64,7 +61,7 @@ function renderAnswer(text: string) {
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </summary>
-              <p class="measure-wide px-6 pb-6 t-body">
+              <p class="measure-wide pb-6 t-body">
                 {renderAnswer(faq.a).map((seg) =>
                   seg.code ? (
                     <code class="rounded bg-surface-3 px-1.5 py-0.5 font-mono text-[0.8125rem] text-ink-2">
@@ -78,19 +75,7 @@ function renderAnswer(text: string) {
             </details>
           ))
         }
-      </div>
     </div>
-
-    <p class="reveal mt-6 t-caption text-ink-3" style="--reveal-delay: 140ms">
-      Still deciding? The
-      <a
-        href="https://github.com/inceptyon-labs/gargantua"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-accent transition-colors hover:text-accent-bright"
-        >source is on GitHub</a
-      >, so you can read exactly what it does before it touches a file.
-    </p>
   </div>
 </section>
 
@@ -104,7 +89,7 @@ function renderAnswer(text: string) {
   }
   .faq-item summary:focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: -2px;
+    outline-offset: 2px;
     border-radius: 4px;
   }
   @media (prefers-reduced-motion: reduce) {

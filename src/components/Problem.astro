@@ -1,111 +1,76 @@
 ---
-// The black-box problem. Short, sharp, no fear-mongering.
+// What other cleaners leave out, next to a rule file that shows it.
+import PathText from "./PathText.astro";
 import rules from "../data/rules.json";
+
+// The app repo holds every bundled rule; a few aren't in the rules repo.
+const allRules =
+  "https://github.com/inceptyon-labs/gargantua/tree/main/Sources/GargantuaCore/Resources";
+const rulePath = "rules/cleanup/developer/xcode.yaml";
+
+// Excerpt of the xcode_derived_data rule, copied verbatim from the rules repo.
+const excerpt = [
+  { indent: 0, key: "- id", value: "xcode_derived_data" },
+  { indent: 2, key: "name", value: "Xcode Derived Data" },
+  { indent: 2, key: "paths" },
+  { indent: 4, value: '- "~/Library/Developer/Xcode/DerivedData"' },
+  { indent: 2, key: "skip_if_process_running" },
+  { indent: 4, value: "- com.apple.dt.Xcode" },
+  { indent: 4, value: "- Xcode" },
+  { indent: 2, key: "safety", value: "safe", safe: true },
+  { indent: 2, key: "confidence", value: "98" },
+  {
+    indent: 2,
+    key: "explanation",
+    value: '"Build intermediates and indexes. Rebuilt automatically on next build."',
+  },
+];
 ---
 
 <section class="border-b border-edge-soft bg-void py-20 sm:py-28">
-  <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-      <div class="reveal">
-        <h2 class="t-display measure">
-          Most cleaners want you to trust a number.
-        </h2>
-        <p class="t-body-lg measure mt-6">
-          The category runs on one move: surface a big
-          <span class="font-mono text-ink">“1,000 junk files found”</span>
-          figure, a reassuring checkmark, and a Clean button. You never see which
-          files, where they live, or why removing them is safe, so the number is
-          the only thing you have to go on, and you can't check it.
-        </p>
-        <p class="t-body measure mt-4">
-          That is a bad deal for anyone who knows what lives under
-          <span class="font-mono text-ink-2">~/Library</span>. Gargantua takes the
-          opposite position: nothing is removable until you can see the evidence.
-        </p>
-      </div>
-
-      <!-- the contrast, shown not told -->
-      <div class="reveal" style="--reveal-delay: 120ms">
-        <div class="grid gap-px overflow-hidden rounded-xl border border-edge bg-edge sm:grid-cols-2">
-          <div class="bg-surface-1 p-6">
-            <p class="t-caption font-mono uppercase tracking-wide text-ink-3">
-              Typical cleaner
-            </p>
-            <p class="mt-4 font-mono text-[2.25rem] font-semibold leading-none text-ink-3 tabular-nums">
-              1,000
-            </p>
-            <p class="t-caption mt-2">junk files found</p>
-            <ul class="mt-5 space-y-2.5">
-              {
-                ["Which files? Hidden.", "Why safe? Marketing copy.", "Reversible? Permanent delete."].map(
-                  (line) => (
-                    <li class="flex items-start gap-2 t-caption">
-                      <svg
-                        class="mt-px shrink-0"
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="var(--color-ink-4)"
-                        stroke-width="2.2"
-                        stroke-linecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M18 6 6 18M6 6l12 12" />
-                      </svg>
-                      {line}
-                    </li>
-                  ),
-                )
-              }
-            </ul>
-          </div>
-
-          <div class="bg-surface-1 p-6">
-            <p class="t-caption font-mono uppercase tracking-wide text-accretion">
-              Gargantua
-            </p>
-            <p class="mt-4 font-mono text-[2.25rem] font-semibold leading-none text-ink tabular-nums">
-              {rules.total}
-            </p>
-            <p class="t-caption mt-2">
-              rules in the current build,
-              <a
-                href={rules.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent transition-colors hover:text-accent-bright"
-                >all public on GitHub</a
-              >
-            </p>
-            <ul class="mt-5 space-y-2.5">
-              {
-                ["Every item names its rule.", "Rating set before any UI sees it.", "Trash-first, with an audit log."].map(
-                  (line) => (
-                    <li class="flex items-start gap-2 t-caption">
-                      <svg
-                        class="mt-px shrink-0"
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="var(--color-safe)"
-                        stroke-width="2.4"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
-                      {line}
-                    </li>
-                  ),
-                )
-              }
-            </ul>
-          </div>
-        </div>
-      </div>
+  <div class="mx-auto grid max-w-[1180px] gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <div>
+      <h2 class="t-display measure">
+        Most cleaners want you to trust a number.
+      </h2>
+      <p class="t-body-lg measure mt-6">
+        They report “1,000 junk files found” next to a Clean button. The number
+        doesn't tell you what decided each file was junk, or why deleting it is
+        safe.
+      </p>
+      <p class="t-body-lg measure mt-4">
+        Gargantua's rules are plain YAML. This one finds Xcode's build output. The
+        current build ships {rules.total} of them, and
+        <a
+          href={allRules}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent-bright underline decoration-1 underline-offset-4 transition-colors hover:text-ink"
+          >all of them are on GitHub</a
+        >.
+      </p>
     </div>
+
+    <figure class="min-w-0 overflow-hidden rounded-xl border border-edge bg-surface-1">
+      <figcaption class="border-b border-edge-soft px-5 py-3">
+        <a
+          href={`${rules.repo}/blob/${rules.commit}/${rulePath}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="t-mono-path break-words transition-colors hover:text-ink"
+          ><PathText path={rulePath} /> <span class="whitespace-nowrap">@{rules.shortCommit}</span></a
+        >
+      </figcaption>
+      <code class="block px-5 py-5 font-mono text-[0.8125rem] leading-[1.75] text-ink">
+        {
+          excerpt.map((line) => (
+            <span class="block break-words" style={`padding-left:${line.indent}ch`}>
+              {line.key && <span class="text-ink-3">{line.key}: </span>}
+              {line.value && <span class={line.safe ? "text-safe-ink" : undefined}><PathText path={line.value} /></span>}
+            </span>
+          ))
+        }
+      </code>
+    </figure>
   </div>
 </section>

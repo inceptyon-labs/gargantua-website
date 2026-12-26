@@ -1,0 +1,80 @@
+---
+// Claims a skeptical reader can check, each with the file behind it.
+const app = "https://github.com/inceptyon-labs/gargantua/blob/main";
+const core = `${app}/Sources/GargantuaCore`;
+
+const rows = [
+  {
+    claim: "Every bundled rule is public.",
+    where: "The rule folders in the app's own repo",
+    href: "https://github.com/inceptyon-labs/gargantua/tree/main/Sources/GargantuaCore/Resources",
+  },
+  {
+    claim: "Some locations can never be cleaned, whatever a rule or a model says.",
+    where: "protected_roots.yaml",
+    href: `${core}/Resources/safety_policy/protected_roots.yaml`,
+    file: true,
+  },
+  {
+    claim: "An agent can't clean a protected item.",
+    where: "MCPCleanToolHandler+Validation.swift",
+    href: `${core}/Services/MCP/MCPCleanToolHandler+Validation.swift`,
+    file: true,
+  },
+  {
+    claim: "There is no telemetry.",
+    where: "The privacy policy, which lists every request the app can make",
+    href: `${app}/PRIVACY.md`,
+  },
+  {
+    claim: "Text that looks like a token or key is masked before cloud AI sees it.",
+    where: "CloudAIRedaction.swift",
+    href: `${core}/Services/CloudAIRedaction.swift`,
+    file: true,
+  },
+  {
+    claim: "A build from source is fully unlocked.",
+    where: "Package.swift, which leaves licensing off by default",
+    href: `${app}/Package.swift`,
+  },
+  {
+    claim: "Cleanups are logged, except items you trash by hand in Disk Explorer.",
+    where: "~/Library/Logs/Gargantua/audit.json",
+    file: true,
+  },
+];
+---
+
+<section id="verify" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
+  <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
+    <h2 class="t-display">Check it yourself.</h2>
+    <p class="t-body-lg measure mt-5">
+      Each claim below names the file behind it. The last one is on your own Mac
+      after the first cleanup.
+    </p>
+
+    <dl class="mt-10 divide-y divide-edge border-y border-edge">
+      {
+        rows.map((row) => (
+          <div class="grid gap-x-10 gap-y-1 py-4 md:grid-cols-2">
+            <dt class="t-title text-pretty font-medium">{row.claim}</dt>
+            <dd class={row.file ? "break-words font-mono text-[0.8125rem] leading-6" : "t-body"}>
+              {row.href ? (
+                <a
+                  href={row.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent-bright transition-colors hover:text-ink"
+                >
+                  {row.where}
+                </a>
+              ) : (
+                row.where
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

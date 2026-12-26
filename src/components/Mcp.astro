@@ -1,115 +1,79 @@
 ---
-// The genuinely-unique feature: agent automation over MCP, with segregated
-// read-only and destructive registries and a hard protected-reject.
-
+// Agent automation over MCP: the tool split, and one example session.
 const readOnly = ["scan", "analyze", "explain", "status", "list_profiles", "list_background_items", "list_app_updates"];
 const destructive = ["clean"];
+
+// Replies use the server's own message format (MCPScanToolHandler and
+// MCPCleanToolHandler in the app repo). The counts and sizes are made up.
+const session = [
+  {
+    call: 'scan(profile: "deep")',
+    reply: "Scan found 13 items (12 safe, 0 review, 1 protected); 18.4 GB reclaimable.",
+  },
+  {
+    call: "clean(item_ids: [12 safe items], confirm: true)",
+    reply: "Cleaned 12 item(s); freed 18.4 GB.",
+  },
+  {
+    call: "clean(item_ids: [the protected item], confirm: true)",
+    reply: "Request rejected: 1 protected item(s) cannot be cleaned via MCP.",
+    rejected: true,
+  },
+];
 ---
 
 <section class="border-b border-edge-soft bg-void py-20 sm:py-28">
-  <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <div class="grid gap-x-14 gap-y-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-      <div class="reveal">
-        <h2 class="t-display">Drive it from Claude Code or Cursor.</h2>
-        <p class="t-body-lg mt-5 measure">
-          Gargantua ships a local Model Context Protocol server. Point Claude
-          Code, Cursor, or Claude at it and they can run scans and cleanups for
-          you. No other Mac cleaner lets an agent do that.
-        </p>
-        <p class="t-body mt-4 measure">
-          The catch that makes it safe: tools are split into two registries.
-          Read-only calls are always available, and <span class="font-mono text-[0.9em] text-ink-2">scan</span>
-          is always a dry run. <span class="font-mono text-[0.9em] text-ink-2">clean</span> takes only item IDs
-          from a prior scan, posts a notification you can cancel before anything
-          moves, is rate limited, and sends review items to the Trash only. A
-          <span class="text-protected">protected</span> item is rejected before the
-          tool ever runs.
-        </p>
+  <div class="mx-auto grid max-w-[1180px] gap-x-14 gap-y-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <div>
+      <h2 class="t-display">Drive it from Claude Code or Cursor.</h2>
+      <p class="t-body-lg mt-5 measure">
+        Gargantua ships a local Model Context Protocol server. Point Claude
+        Code, Cursor, or Claude at it and they can run scans and cleanups for
+        you.
+      </p>
+      <p class="t-body mt-4 measure">
+        <code class="font-mono text-[0.9em] text-ink">scan</code> is always a dry
+        run. <code class="font-mono text-[0.9em] text-ink">clean</code> takes only
+        item IDs from a prior scan, posts a notification you can cancel before
+        anything moves, is rate limited, and sends review items to the Trash only.
+        If a request includes a protected item, the server rejects the whole
+        request.
+      </p>
 
-        <div class="mt-7 grid gap-4 sm:grid-cols-2">
-          <div class="rounded-lg border border-edge-soft bg-surface-1 p-4">
-            <div class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-safe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span class="t-caption font-mono uppercase tracking-wide text-safe">Read-only</span>
-            </div>
-            <ul class="mt-3 space-y-1.5">
-              {readOnly.map((t) => (
-                <li class="t-mono-data text-ink-2">{t}</li>
-              ))}
-            </ul>
-          </div>
-          <div class="rounded-lg border border-edge-soft bg-surface-1 p-4">
-            <div class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-review)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-              <span class="t-caption font-mono uppercase tracking-wide text-review">Destructive, gated</span>
-            </div>
-            <ul class="mt-3 space-y-1.5">
-              {destructive.map((t) => (
-                <li class="t-mono-data text-ink-2">{t}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- agent session log -->
-      <div class="reveal" style="--reveal-delay: 120ms">
-        <div class="overflow-hidden rounded-xl border border-edge bg-surface-1">
-          <div class="flex items-center gap-2 border-b border-edge-soft px-4 py-2.5">
-            <span class="flex gap-1.5" aria-hidden="true">
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-            </span>
-            <span class="t-caption font-mono">claude · gargantua-mcp</span>
-            <span class="ml-auto inline-flex items-center gap-1.5 t-caption font-mono text-ink-3">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-safe"></span>
-              :7493
-            </span>
-          </div>
-
-          <div class="space-y-3.5 px-5 py-5 font-mono text-[0.8125rem] leading-relaxed">
-            <p class="text-ink-2">
-              <span class="text-accent">agent</span> &gt; free up space from old build caches
-            </p>
-
-            <div class="rounded-md border border-edge-soft bg-surface-2 px-3.5 py-2.5">
-              <p class="text-ink-3">
-                <span class="text-safe">→ scan</span>(profile: "devPurge")
-              </p>
-              <p class="mt-1.5 text-ink-2">
-                12 findings · <span class="text-ink">18.4 GB</span> reclaimable ·
-                <span class="text-safe">safe</span>
-              </p>
-            </div>
-
-            <div class="rounded-md border border-edge-soft bg-surface-2 px-3.5 py-2.5">
-              <p class="text-ink-3">
-                <span class="text-review">→ clean</span>(item_ids: [12 ids], confirm: true)
-              </p>
-              <p class="mt-1.5 text-ink-2">
-                ✓ 18.4 GB moved to Trash · audit record written
-              </p>
-            </div>
-
-            <div
-              class="rounded-md border px-3.5 py-2.5"
-              style="border-color: color-mix(in oklab, var(--color-protected) 40%, transparent); background: color-mix(in oklab, var(--color-protected) 9%, transparent)"
-            >
-              <p class="text-ink-3">
-                <span class="text-protected">→ clean</span>(item_ids: [id of ~/Library/Keychains], confirm: true)
-              </p>
-              <p class="mt-1.5 text-protected">
-                ✗ rejected · path is <span class="font-semibold">protected</span>, not removable by any caller
-              </p>
-            </div>
-          </div>
-        </div>
-        <p class="t-caption mt-3 text-ink-3">
-          The protected-roots policy is bundled and deterministic, so the same
-          rejection applies whether the request comes from you or from a model.
-        </p>
-      </div>
+      <dl class="mt-8 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-4 border-t border-edge pt-5">
+        <dt class="t-label leading-6">Read-only</dt>
+        <dd class="flex flex-wrap gap-x-4">
+          {readOnly.map((t) => <code class="t-mono-data leading-6">{t}</code>)}
+        </dd>
+        <dt class="t-label leading-6">Destructive</dt>
+        <dd>
+          {destructive.map((t) => <code class="t-mono-data leading-6">{t}</code>)}
+        </dd>
+      </dl>
     </div>
+
+    <figure class="min-w-0">
+      <div class="overflow-hidden rounded-xl border border-edge bg-surface-1 font-mono text-[0.8125rem] leading-relaxed">
+        <p class="border-b border-edge-soft px-5 py-4 text-ink">
+          Free up space from old build caches.
+        </p>
+        <ol class="divide-y divide-edge-soft">
+          {
+            session.map((step) => (
+              <li class="px-5 py-4">
+                <p class="text-ink-3">{step.call}</p>
+                <p class={`mt-1 ${step.rejected ? "text-protected-ink" : "text-ink"}`}>
+                  {step.reply}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <figcaption class="t-caption mt-3">
+        An example session. The replies are the server's wording; the counts
+        and sizes are illustrative.
+      </figcaption>
+    </figure>
   </div>
 </section>

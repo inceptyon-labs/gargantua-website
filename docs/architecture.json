@@ -229,7 +229,7 @@
       "id": "scripts",
       "type": "frontend",
       "label": "Client scripts",
-      "sublabel": "copy, nav, reveal, WebGL",
+      "sublabel": "copy, nav, WebGL",
       "pos": [
         1190,
         400
@@ -423,7 +423,7 @@
       "items": [
         "CopyCommand writes brew command to the clipboard",
         "Hero WebGL accretion renderer with a pause control",
-        "Nav menu and scroll reveal, skipped on deep links",
+        "Nav menu and active-section highlight",
         "Reduced-motion users get the static page"
       ]
     },

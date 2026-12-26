@@ -10,22 +10,26 @@ colors:
   surface-4: "#2E3138"
   ink: "#EDF0F3"
   ink-2: "#9BA4B0"
-  ink-3: "#67707E"
-  ink-4: "#464A53"
+  ink-3: "#8B94A2"
+  ink-4: "#51565F"
   border: "#FFFFFF12"
   border-soft: "#FFFFFF0A"
   border-em: "#FFFFFF21"
   accent: "#2582F4"
   accent-bright: "#4D9BFF"
+  accent-fill: "#1C6DD6"
+  accent-fill-hover: "#1F74E0"
   safe: "#3B9B68"
   review: "#EDA01D"
   protected: "#C62F2F"
+  safe-ink: "#4FB57F"
+  protected-ink: "#EC6F69"
 typography:
   hero:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 6vw, 5.25rem)"
+    fontSize: "clamp(2.25rem, 1.25rem + 4.2vw, 4.5rem)"
     fontWeight: 700
-    lineHeight: 1.02
+    lineHeight: 1.04
     letterSpacing: "-0.03em"
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif"
@@ -124,9 +128,10 @@ Same palette as the app. The void carries the surface; accent and safety colors 
 
 - **Void / Void Deep**: page canvas. `void-deep` (#0F1115) is for the darkest bands and the hero backdrop where the accretion-disk effect lives; `void` (#14161A) is the default section ground.
 - **Surface 1–4**: panels, rows, cards, raised controls. Depth ladder by tone, never by shadow.
-- **Hawking Blue (accent #2582F4)**: the sole interactive accent. Primary CTAs, links, focus rings, active states. `accent-bright` (#4D9BFF) only for the hero accretion-disk light source and link hover. Its rarity is the trust signal. Never decorative.
-- **Terminal Green (safe) / Accretion Amber (review) / Red Ember (protected)**: classification only. They appear on the page exactly where the app would show them, in the safety-tier demonstrations, never as section accents or decoration.
-- **Ink ramp**: `ink` for headlines and primary copy, `ink-2` for body and secondary, `ink-3` for metadata and captions, `ink-4` for the quietest labels. Verify body copy hits ≥4.5:1 on its surface; `ink-2` on `void` passes, `ink-3` is large-text/caption only.
+- **Hawking Blue (accent #2582F4)**: the sole interactive accent. Primary CTAs, links, focus rings, active states. `accent-bright` (#4D9BFF) for text links on dark surfaces. `accent-fill` (#1C6DD6) for filled buttons, because white text on #2582F4 is only 3.8:1. Its rarity is the trust signal. Never decorative.
+- **Terminal Green (safe) / Accretion Amber (review) / Red Ember (protected)**: classification only. They appear on the page exactly where the app would show them, in the safety-tier demonstrations, never as section accents or decoration. Text uses `safe-ink` and `protected-ink`, since the base green and red fall below 4.5:1 as text.
+- **Accretion orange** exists only in the hero artwork and the brand mark. It is nearly the same hue as the review amber, so using it for prompts, badges, or underlines reads as a review rating.
+- **Ink ramp**: `ink` for headlines and primary copy, `ink-2` for body and secondary, `ink-3` for metadata and captions (≥4.5:1 on every surface and row tint), `ink-4` for strokes only, never text.
 - **Borders**: structural, white-alpha. `border` for section/panel edges, `border-soft` for internal dividers, `border-em` for active or hovered outlines.
 
 ### Named Rules
@@ -141,7 +146,7 @@ System sans (SF Pro) for everything UI and prose; SF Mono for paths, commands, s
 
 ### Hierarchy
 
-- **Hero** (700, clamp to ~84px, -0.03em, balance): the one-line value statement at the top of the page. Ceiling stays ≤ ~5.25rem; tight tracking but ≥ -0.03em so letters never touch.
+- **Hero** (700, clamp to 72px, -0.03em, balance): the one-line value statement at the top of the page. Tight tracking but ≥ -0.03em so letters never touch.
 - **Display** (700, clamp to ~52px, -0.02em): section openers.
 - **Headline** (600, clamp to ~28px): subsection and feature titles.
 - **Title** (600, 17px): card and panel names.
@@ -155,7 +160,7 @@ System sans (SF Pro) for everything UI and prose; SF Mono for paths, commands, s
 ### Named Rules
 
 - **Path Precision.** Paths, sizes, and shell commands are always monospace. Never set a file path or a `brew` command in the body font.
-- **No Tracked-Uppercase Eyebrows.** Do not stack a tiny all-caps tracked kicker over every section. Hierarchy comes from scale and weight. A monospace section marker (e.g. a quiet `// safety model` in `ink-3`) is permitted sparingly as a brand voice device, not as scaffolding on every band.
+- **No Tracked-Uppercase Eyebrows.** Do not stack a tiny all-caps tracked kicker over every section. That includes the hero, `// section` markers, and uppercase mono labels inside panels. Hierarchy comes from scale and weight.
 - **Balance the Big Type.** `text-wrap: balance` on hero/display headings, `text-wrap: pretty` on long prose.
 
 ## 4. Elevation & Depth
@@ -171,29 +176,29 @@ Tonal layering and borders, never shadows ("in space there are no point-light so
 
 - **Container.** Max content width ~1120px, generous gutters. Hero and full-bleed bands may break to viewport width with inner content constrained.
 - **Rhythm.** Vertical section spacing varies deliberately (space-9/space-10 between major bands, tighter within). No uniform metronome.
-- **Grids.** Flexbox for 1D rows, Grid for 2D. Feature comparisons use a real table (the README's typical-cleaner-vs-Gargantua table is a model). Avoid identical card grids; when proof needs repetition, vary weight and let one item lead.
+- **Grids.** Flexbox for 1D rows, Grid for 2D. Avoid identical card grids; when proof needs repetition, vary weight and let one item lead.
 - **Cards.** Used only as the genuinely best affordance (e.g. a single framed rule-card or terminal panel). Never nested. Never cards-inside-cards.
 - **Z-index scale.** Semantic: sticky-nav → modal-backdrop → modal → toast → tooltip. No 999/9999.
 - **Responsive.** Test hero and display copy at every breakpoint; if a long word overflows on tablet/mobile, reduce the clamp max or rewrite. The viewport is part of the design.
 
 ## 6. Motion
 
-Signature but restrained. One or two gravitational moments carry the brand; everything else is quiet.
+The hero accretion disk is the only authored motion. Everything else is state feedback.
 
 - **Hero accretion disk.** A slow, continuous radial light/lensing effect behind the hero headline. CSS/Canvas, GPU-friendly (transform/opacity/filter), never janky. This is the page's wow moment and it is singular.
-- **Gravitational reveals.** Section content eases in on scroll with `ease-out-expo`/`ease-out-quint`, slight upward translate + fade, staggered within a list where it fits the content. Reveals enhance already-visible content; never gate visibility on a class so a headless render ships blank.
+- **No scroll reveals.** Sections are there when you reach them. The same fade-up on every band is a template habit.
 - **No bounce, no elastic.** Exponential ease-out only. No spring overshoot.
-- **Reduced motion is mandatory.** Every animation needs a `@media (prefers-reduced-motion: reduce)` path: the accretion disk freezes to a static gradient, reveals become instant or a plain crossfade. Test it.
+- **Reduced motion is mandatory.** Every animation needs a `@media (prefers-reduced-motion: reduce)` path: the accretion disk freezes to the static artwork. Test it.
 - **Don't animate layout.** Transform and opacity (plus filter/clip-path/mask where they materially improve an effect), not width/height/top/left.
 
 ## 7. Components
 
 - **Buttons.** Compact rounded rect (4px). Primary = Hawking Blue fill, white text, label type, 10–12px × 20–24px padding (slightly larger than the app for landing scale). Secondary = `surface-3` fill or transparent with `border-em` stroke. Focus = 2px Hawking Blue stroke. Hover lifts one tone step, no layout animation. Labels are verb + object ("Install with Homebrew", "View source", not "Get started").
-- **Install command block.** A `surface-1` terminal panel with `border`, a copy button, `mono-path` for `brew tap inceptyon-labs/tap` / `brew install --cask gargantua`. This is the primary conversion surface; make copying frictionless.
-- **Trust-tier demo.** A real scan-row or finding rendered on-page: item name (label), path (mono-path, middle-truncated), size (mono-data), and a safe/review/protected tier with 12% safety tint + an icon + a text label. This is "show, don't tell" made literal.
-- **Comparison table.** Full table, `border-soft` row dividers, no zebra-stripe gimmickry; Gargantua column subtly emphasized with `border-em`, never a colored stripe.
-- **Pricing.** Two paths presented honestly: "Build from source — free forever" (AGPL, `swift build`, fully unlocked) and "One-time license" (unlocks destructive-action execution; no subscription, no trial nag). No fake three-tier ladder, no "most popular" badge theater.
-- **Nav.** Sticky top bar, `void`/`void-deep` ground with `border-soft` bottom edge on scroll. Right-justified 40px brand mark (matches the app's header convention). Primary CTA persists in the nav.
+- **Install command block.** One `surface-1` row with `border-em`: the command in mono and a copy button. No fake window chrome (traffic lights, `zsh` title bar), here or around any other code. It appears in the hero and the install section, nowhere else.
+- **Trust-tier demo.** A real scan-row or finding rendered on-page: item name (label), path (mono-path, middle-truncated), size (mono-data), and a safe/review/protected tier shown by row tint, confidence ring, and a text label. This is "show, don't tell" made literal.
+- **Evidence list.** Claim on the left, the file that backs it on the right, `border` row dividers. No "typical cleaner" column: claims about other products need a named product and a source.
+- **Pricing.** Two paths presented honestly: "Build from source — free forever" (AGPL, `swift build`, fully unlocked) and "One-time license" (unlocks destructive-action execution; no subscription, no trial nag). No fake three-tier ladder, no "most popular" badges, discount pills, or repeated savings copy.
+- **Nav.** Sticky top bar, transparent at the top, solid `void` with a `border-soft` bottom edge on scroll. No blur. Right-justified 40px brand mark (matches the app's header convention). Primary CTA persists in the nav.
 - **Footer.** Quiet. GitHub (app + rules repos), license, MCP docs, Inceptyon Labs. `ink-3` text, `border` top edge.
 
 ## 8. Do's and Don'ts

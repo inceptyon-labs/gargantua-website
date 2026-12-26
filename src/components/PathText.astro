@@ -1,0 +1,9 @@
+---
+// A file path that wraps after a slash instead of mid-word.
+interface Props {
+  path: string;
+}
+const parts = Astro.props.path.split(/(?<=\/)/);
+---
+
+{parts.map((part) => <Fragment>{part}<wbr /></Fragment>)}

@@ -1,8 +1,8 @@
 ---
-// Signature "show, don't tell" section. Pairs a real grouped scan with
-// hand-built rows showing per-item classification, paths, and provenance.
+// A real grouped scan, then three real rules rendered as the app's finding rows.
 import { Image } from "astro:assets";
 import deepclean from "../assets/screenshots/deepclean.png";
+import PathText from "./PathText.astro";
 import rules from "../data/rules.json";
 
 const tiers = [
@@ -10,19 +10,22 @@ const tiers = [
     key: "safe",
     label: "Safe",
     color: "var(--color-safe)",
-    blurb: "Disposable, regenerates on demand. Preselected in cleanup flows.",
+    ink: "var(--color-safe-ink)",
+    blurb: "Disposable, and regenerates on demand. Preselected for cleanup.",
   },
   {
     key: "review",
     label: "Review",
     color: "var(--color-review)",
-    blurb: "Might hold state worth a look. Shown and explained, never auto-selected.",
+    ink: "var(--color-review)",
+    blurb: "May hold something you want to keep. Shown and explained, never preselected.",
   },
   {
     key: "protected",
     label: "Protected",
     color: "var(--color-protected)",
-    blurb: "System impact or data-loss risk. Visible, but destructive flows hard-reject it.",
+    ink: "var(--color-protected-ink)",
+    blurb: "System impact or data-loss risk. Shown, but cleanup refuses it.",
   },
 ];
 
@@ -30,7 +33,7 @@ const rows = [
   {
     tier: "safe",
     selected: true,
-    name: "Xcode DerivedData",
+    name: "Xcode Derived Data",
     why: "Build intermediates and indexes. Rebuilt automatically on next build.",
     path: "~/Library/Developer/Xcode/DerivedData",
     size: "18.4 GB",
@@ -65,98 +68,62 @@ const ruleUrl = (rule: string) => `${rules.repo}/blob/${rules.commit}/rules/${ru
 function tint(color: string, pct: number) {
   return `color-mix(in oklab, ${color} ${pct}%, transparent)`;
 }
-const tierColor: Record<string, string> = {
-  safe: "var(--color-safe)",
-  review: "var(--color-review)",
-  protected: "var(--color-protected)",
-};
+const tierByKey = Object.fromEntries(tiers.map((t) => [t.key, t]));
 ---
 
 <section id="trust" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
   <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <div class="reveal max-w-[44ch]">
-      <h2 class="t-display">Every file gets one of three ratings.</h2>
-      <p class="t-body-lg mt-5">
-        Every finding is graded <span class="text-ink">safe</span>,
-        <span class="text-ink">review</span>, or
-        <span class="text-ink">protected</span> by its rule, ahead of any UI. Color
-        is the rating. Here is what a real scan looks like.
-      </p>
-    </div>
+    <h2 class="t-display">Every file gets one of three ratings.</h2>
+    <p class="t-body-lg measure mt-5">
+      The rule that matched a file decides whether it is safe, review, or
+      protected. The rating sets what cleanup is allowed to do with it.
+    </p>
 
-    <!-- the real grouped scan, full width -->
-    <figure
-      class="reveal mt-10 overflow-hidden rounded-xl border border-edge bg-surface-1"
-      style="--reveal-delay: 80ms"
-    >
+    <figure class="mt-10">
       <Image
         src={deepclean}
         alt="Gargantua's Deep Clean results grouped by safety: 421 items, 34 GB, safe to clean and preselected; 452 items, 112 GB, held for review and not selected"
         widths={[840, 1120, 1680]}
         sizes="(max-width: 1180px) 100vw, 1120px"
-        class="block w-full border-b border-edge-soft"
+        class="block w-full rounded-lg border border-edge"
         loading="lazy"
       />
-      <figcaption class="px-5 py-3 t-caption">
-        A real scan, grouped by rating. Safe is preselected and review is held
-        back. Protected items can't be selected at all.
+      <figcaption class="t-caption mt-3">
+        A Deep Clean scan, grouped by rating.
       </figcaption>
     </figure>
 
-    <!-- legend: what each rating means -->
-    <div class="reveal mt-6 grid gap-3 sm:grid-cols-3" style="--reveal-delay: 120ms">
+    <dl class="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-3">
       {
         tiers.map((t) => (
-          <div
-            class="rounded-lg border border-edge-soft bg-surface-1 p-4"
-            style={`border-top: 2px solid ${t.color}`}
-          >
-            <div class="flex items-center gap-2">
+          <div>
+            <dt class="t-title flex items-center gap-2.5" style={`color:${t.ink}`}>
               <span
-                class="inline-block h-2 w-2 rounded-full"
+                class="h-2 w-2 rounded-full"
                 style={`background:${t.color}`}
                 aria-hidden="true"
               />
-              <span class="t-label" style={`color:${t.color}`}>
-                {t.label}
-              </span>
-            </div>
-            <p class="t-caption mt-2 leading-relaxed">{t.blurb}</p>
+              {t.label}
+            </dt>
+            <dd class="t-body mt-1.5">{t.blurb}</dd>
           </div>
         ))
       }
-    </div>
+    </dl>
 
-    <p class="reveal t-body mt-10 measure" style="--reveal-delay: 120ms">
-      Open a group and every item carries its own evidence: the rule it came from,
-      the commit it shipped at, the exact path and size, and a confidence score.
-      The three rows below are real rules; click one to read it on GitHub.
+    <p class="t-body-lg measure mt-16">
+      Each item lists the rule it came from, the commit that rule shipped at, its
+      path and size, and a confidence score. These three are real rules, with
+      sizes from one Mac. Open one to read it on GitHub.
     </p>
 
-    <!-- the scan table -->
-    <div
-      class="reveal mt-4 overflow-hidden rounded-xl border border-edge bg-surface-1"
-      style="--reveal-delay: 160ms"
-    >
-      <div
-        class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-edge-soft px-5 py-3"
-      >
-        <span class="t-caption font-mono text-ink-3">Deep Clean</span>
-        <span class="t-caption font-mono text-ink-4">·</span>
-        <span class="t-caption font-mono text-ink-3">3 findings shown</span>
-        <span
-          class="ml-auto whitespace-nowrap rounded-md bg-surface-3 px-2.5 py-1 font-mono text-[0.75rem] tabular-nums text-ink-2"
-        >
-          18.4 GB selected
-        </span>
-      </div>
-
+    <div class="mt-6 overflow-hidden rounded-xl border border-edge bg-surface-1">
       <ul role="list">
         {
           rows.map((row, i) => (
             <li
-              class="grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-2 px-5 py-4 sm:grid-cols-[auto_1fr_auto_auto]"
-              style={`background:${tint(tierColor[row.tier], 9)}; ${i > 0 ? "border-top:1px solid var(--color-edge-soft)" : ""}`}
+              class="grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-2 px-5 py-4 sm:grid-cols-[auto_1fr_5rem_5rem]"
+              style={`background:${tint(tierByKey[row.tier].color, 9)}; ${i > 0 ? "border-top:1px solid var(--color-edge-soft)" : ""}`}
             >
               {/* checkbox + tier marker */}
               <div class="flex items-center gap-3 pt-0.5">
@@ -164,7 +131,7 @@ const tierColor: Record<string, string> = {
                   class="grid h-[18px] w-[18px] place-items-center rounded border"
                   style={
                     row.selected
-                      ? `background:${tierColor[row.tier]};border-color:${tierColor[row.tier]}`
+                      ? `background:${tierByKey[row.tier].color};border-color:${tierByKey[row.tier].color}`
                       : "border-color:var(--color-edge-em)"
                   }
                   aria-hidden="true"
@@ -188,43 +155,23 @@ const tierColor: Record<string, string> = {
 
               {/* name + why + path */}
               <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-x-2.5">
                   <span class="t-label">{row.name}</span>
-                  <span
-                    class="rounded px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-wide"
-                    style={`color:${tierColor[row.tier]};background:${tint(tierColor[row.tier], 16)}`}
-                  >
-                    {row.tier}
+                  <span class="t-label" style={`color:${tierByKey[row.tier].ink}`}>
+                    {tierByKey[row.tier].label}
                   </span>
                 </div>
                 <p class="t-caption mt-1 leading-relaxed text-ink-2">{row.why}</p>
-                <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <code class="t-mono-path truncate" title={row.path}>
-                    {row.path}
-                  </code>
+                <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <code class="t-mono-path break-words text-ink-2"><PathText path={row.path} /></code>
                   <a
                     href={ruleUrl(row.rule)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded bg-surface-2 px-2 py-0.5 t-caption font-mono text-ink-3 transition-colors hover:text-ink"
+                    class="t-mono-path break-words underline decoration-edge-em underline-offset-4 transition-colors hover:text-ink"
                     title="Open this rule at the bundled commit on GitHub"
                   >
-                    <svg
-                      width="11"
-                      height="11"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="3" />
-                      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-                    </svg>
-                    {row.rule.split("/").slice(1).join("/")}
-                    <span class="text-ink-4">@{rules.shortCommit}</span>
+                    <PathText path={row.rule.split("/").slice(1).join("/")} /> <span class="whitespace-nowrap">@{rules.shortCommit}</span>
                   </a>
                 </div>
               </div>
@@ -246,7 +193,7 @@ const tierColor: Record<string, string> = {
                       cy="20"
                       r="15"
                       fill="none"
-                      stroke={tierColor[row.tier]}
+                      stroke={tierByKey[row.tier].color}
                       stroke-width="3"
                       stroke-linecap="round"
                       stroke-dasharray={`${(row.confidence / 100) * 94.2} 94.2`}
@@ -257,7 +204,7 @@ const tierColor: Record<string, string> = {
                     {row.confidence}
                   </span>
                 </div>
-                <span class="t-caption mt-1 text-ink-3">confidence</span>
+                <span class="t-caption mt-1">confidence</span>
               </div>
 
               {/* size */}
@@ -271,11 +218,5 @@ const tierColor: Record<string, string> = {
         }
       </ul>
     </div>
-
-    <p class="reveal t-caption mt-4 text-ink-3" style="--reveal-delay: 200ms">
-      Optional on-device or cloud AI can elaborate on any rating. It can never
-      lower one: a <span class="text-protected">protected</span> item stays
-      protected no matter what a model says.
-    </p>
   </div>
 </section>

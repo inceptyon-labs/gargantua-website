@@ -1,11 +1,9 @@
 ---
-import CopyCommand from "./CopyCommand.astro";
-
 const sourceIncludes = [
   "Every scan, every profile, every rule",
   "The full MCP server and agent automation",
-  "Local + cloud AI explainability",
-  "No trial, no nag, no expiry",
+  "Local and cloud AI explanations",
+  "No trial and no expiry",
 ];
 const licenseIncludes = [
   "One-click execution of destructive cleanups",
@@ -17,18 +15,15 @@ const licenseIncludes = [
 
 <section id="pricing" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
   <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <div class="reveal max-w-[48ch]">
-      <p class="t-marker mb-4"><span class="text-accretion">//</span> pricing</p>
-      <h2 class="t-display">Build it free, or buy the signed app.</h2>
-      <p class="t-body-lg mt-5">
-        Scans always run free. The prebuilt app starts with a
-        <span class="whitespace-nowrap">14-day</span> trial, then the license
-        gates the <span class="text-ink">execution</span> of destructive actions
-        and app updates. Build from source and even that is unlocked, forever.
-      </p>
-    </div>
+    <h2 class="t-display">Build it free, or buy the signed app.</h2>
+    <p class="t-body-lg measure mt-5">
+      Scans always run free. The prebuilt app starts with a
+      <span class="whitespace-nowrap">14-day</span> trial, and after that running
+      cleanups and installing app updates needs a license. A build from source
+      needs no license.
+    </p>
 
-    <div class="reveal mt-12 grid gap-6 lg:grid-cols-2" style="--reveal-delay: 80ms">
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
       <!-- source build -->
       <div class="flex flex-col rounded-2xl border border-edge bg-surface-1 p-8">
         <div class="flex items-baseline justify-between gap-4">
@@ -37,17 +32,16 @@ const licenseIncludes = [
         </div>
         <p class="mt-4">
           <span class="font-mono text-[2.5rem] font-semibold leading-none text-ink">Free</span>
-          <span class="t-body ml-2 text-ink-3">forever</span>
         </p>
         <p class="t-body mt-4 measure">
           Clone the repo, run <span class="font-mono text-ink-2">swift build</span>,
-          and you get a fully unlocked binary. The whole app, no asterisk.
+          and you get the whole app, fully unlocked.
         </p>
-        <ul class="mt-6 space-y-3">
+        <ul class="mt-6 mb-8 space-y-3">
           {
             sourceIncludes.map((item) => (
               <li class="flex items-start gap-2.5 t-body">
-                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-safe)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span class="text-ink-2">{item}</span>
               </li>
             ))
@@ -57,40 +51,27 @@ const licenseIncludes = [
           href="https://github.com/inceptyon-labs/gargantua"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-8 inline-flex items-center justify-center gap-2 rounded-md border border-edge-em bg-surface-3 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-edge-em hover:bg-surface-4"
+          class="mt-auto inline-flex items-center justify-center gap-2 rounded-md border border-edge-em bg-surface-3 px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-surface-4"
         >
           Clone on GitHub
         </a>
       </div>
 
       <!-- license -->
-      <div class="relative flex flex-col rounded-2xl border border-edge bg-surface-1 p-8" style="border-top: 2px solid var(--color-accretion)">
-        <div class="flex items-baseline justify-between gap-4">
-          <h3 class="t-headline">One-time license</h3>
-          <span
-            class="rounded-full px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-wide text-accretion"
-            style="background: color-mix(in oklab, var(--color-accretion) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-accretion) 35%, transparent)"
-            >Launch special · 34% off</span
-          >
-        </div>
+      <div class="flex flex-col rounded-2xl border border-edge bg-surface-1 p-8">
+        <h3 class="t-headline">One-time license</h3>
         <p class="mt-4 flex items-baseline gap-2.5">
-          <span class="relative inline-block font-mono text-[1.5rem] font-medium leading-none text-ink-4">
-            $29
-            <span class="absolute inset-x-[-2px] top-1/2 h-[2px] -rotate-6 rounded" style="background: var(--color-accretion)"></span>
-          </span>
           <span class="font-mono text-[2.5rem] font-semibold leading-none text-ink">$19</span>
-          <span class="t-body text-ink-3">one-time</span>
+          <span class="t-body text-ink-3">launch price, normally <s>$29</s></span>
         </p>
-        <p class="t-caption mt-2 font-mono text-accretion">Save $10 — limited-time launch pricing</p>
         <p class="t-body mt-4 measure">
-          Skip the toolchain. Get the signed, notarized build with Sparkle
-          auto-updates, and unlock one-click execution of destructive cleanups.
+          Skip the toolchain and get the prebuilt app.
         </p>
-        <ul class="mt-6 space-y-3">
+        <ul class="mt-6 mb-8 space-y-3">
           {
             licenseIncludes.map((item) => (
               <li class="flex items-start gap-2.5 t-body">
-                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accretion)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-3)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
                 <span class="text-ink-2">{item}</span>
               </li>
             ))
@@ -100,18 +81,11 @@ const licenseIncludes = [
           href="https://github.com/inceptyon-labs/gargantua/releases"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-bright"
+          class="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-accent-fill px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-fill-hover"
         >
-          Get the build
+          Download the app
         </a>
       </div>
-    </div>
-
-    <div class="reveal mx-auto mt-8 max-w-md" style="--reveal-delay: 160ms">
-      <p class="t-caption mb-2 text-center text-ink-3">Or just install the app:</p>
-      <CopyCommand
-        lines={["brew install --cask inceptyon-labs/tap/gargantua"]}
-      />
     </div>
   </div>
 </section>

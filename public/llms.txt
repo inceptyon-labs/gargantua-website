@@ -26,7 +26,7 @@
 - **Protected:** system impact or data-loss risk; destructive flows reject it outright.
 - A bundled protected-roots policy blocks cleanup at sensitive locations regardless of any rule.
 - AI can explain a rating but never lower it.
-- Cleanup moves files to the Trash first, and every destructive attempt is written to an audit log.
+- Cleanup moves files to the Trash first, and cleanups are written to an audit log. Items trashed by hand in Disk Explorer are not.
 
 ## Features
 

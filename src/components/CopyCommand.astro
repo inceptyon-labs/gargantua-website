@@ -1,5 +1,5 @@
 ---
-// A terminal-style install command block with a copy button.
+// An install command with a copy button.
 // `lines` are the literal shell commands; `copyText` is what lands on the
 // clipboard (defaults to the lines joined by newlines).
 interface Props {
@@ -12,57 +12,44 @@ const payload = copyText ?? lines.join("\n");
 ---
 
 <div
-  class={`group relative overflow-hidden rounded-lg border border-edge bg-surface-1 ${className}`}
-  data-copy-cmd
+  class={`flex items-center gap-3 rounded-lg border border-edge-em bg-surface-1 py-2 pl-4 pr-2 ${className}`}
 >
-  <!-- title bar -->
-  <div
-    class="flex items-center gap-2 border-b border-edge-soft px-4 py-2.5"
-  >
-    <span class="flex gap-1.5" aria-hidden="true">
-      <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-      <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-      <span class="h-2.5 w-2.5 rounded-full bg-surface-4"></span>
-    </span>
-    <span class="t-caption ml-1 font-mono">zsh</span>
-    <button
-      type="button"
-      data-copy-trigger
-      data-copy-text={payload}
-      class="ml-auto inline-flex items-center gap-1.5 rounded-md border border-edge bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-2 transition-colors hover:border-edge-em hover:text-ink focus-visible:text-ink"
-      aria-label="Copy install commands to clipboard"
-    >
-      <svg
-        data-copy-icon
-        width="13"
-        height="13"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <rect width="13" height="13" x="9" y="9" rx="2"></rect>
-        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-      </svg>
-      <span data-copy-label>Copy</span>
-    </button>
-  </div>
-  <!-- commands: never wrap a shell line; overflow scrolls horizontally -->
-  <div class="overflow-x-auto px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed">
+  {/* On phones a long command wraps at a space; copying is unaffected. */}
+  <div class="min-w-0 flex-1 overflow-x-auto py-1 font-mono text-[0.8125rem] leading-relaxed">
     {
       lines.map((line) => (
         <div class="flex items-start gap-2.5">
-          <span class="select-none text-accretion" aria-hidden="true">
+          <span class="select-none text-ink-3" aria-hidden="true">
             $
           </span>
-          <code class="whitespace-pre text-ink">{line}</code>
+          <code class="text-ink sm:whitespace-pre">{line}</code>
         </div>
       ))
     }
   </div>
+  <button
+    type="button"
+    data-copy-trigger
+    data-copy-text={payload}
+    class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md bg-surface-3 px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-4"
+    aria-label="Copy install command"
+  >
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="13" height="13" x="9" y="9" rx="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+    <span data-copy-label>Copy</span>
+  </button>
 </div>
 
 <script>
@@ -91,10 +78,8 @@ const payload = copyText ?? lines.join("\n");
         }
         if (label) {
           label.textContent = "Copied";
-          btn.classList.add("text-safe");
           window.setTimeout(() => {
             label.textContent = original;
-            btn.classList.remove("text-safe");
           }, 1600);
         }
       });

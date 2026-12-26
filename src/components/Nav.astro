@@ -4,7 +4,7 @@ import BrandMark from "./BrandMark.astro";
 const links = [
   { href: "#trust", label: "How it works" },
   { href: "#features", label: "Features" },
-  { href: "#difference", label: "Difference" },
+  { href: "#verify", label: "Verify" },
   { href: "#pricing", label: "Pricing" },
   { href: "https://github.com/inceptyon-labs/gargantua", label: "GitHub", external: true },
 ];
@@ -44,7 +44,7 @@ const links = [
 
     <a
       href="#install"
-      class="ml-auto inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-bright focus-visible:bg-accent-bright sm:px-3.5 md:ml-0"
+      class="ml-auto inline-flex items-center gap-2 rounded-md bg-accent-fill px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-fill-hover sm:px-3.5 md:ml-0"
     >
       <svg
         width="15"
@@ -70,7 +70,7 @@ const links = [
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Open menu"
-      class="grid h-9 w-9 shrink-0 place-items-center rounded-md text-ink-2 transition-colors hover:text-ink md:hidden"
+      class="grid h-11 w-11 shrink-0 place-items-center rounded-md text-ink-2 transition-colors hover:text-ink md:hidden"
     >
       <svg
         data-icon-open
@@ -105,7 +105,7 @@ const links = [
   <div
     id="mobile-menu"
     hidden
-    class="border-t border-edge-soft bg-void/95 backdrop-blur-md md:hidden"
+    class="border-t border-edge-soft bg-void md:hidden"
   >
     <ul class="mx-auto max-w-[1180px] px-5 py-3 sm:px-8">
       {
@@ -136,17 +136,9 @@ const links = [
   if (nav) {
     const onScroll = () => {
       if (window.scrollY > 24 || menuOpen) {
-        nav.classList.add(
-          "border-edge-soft",
-          "bg-void/80",
-          "backdrop-blur-md",
-        );
+        nav.classList.add("border-edge-soft", "bg-void");
       } else {
-        nav.classList.remove(
-          "border-edge-soft",
-          "bg-void/80",
-          "backdrop-blur-md",
-        );
+        nav.classList.remove("border-edge-soft", "bg-void");
       }
     };
     onScroll();
@@ -215,7 +207,6 @@ const links = [
 </script>
 
 <style>
-  /* Active nav link gets a short accretion underline. */
   .navlink::after {
     content: "";
     position: absolute;
@@ -223,8 +214,7 @@ const links = [
     bottom: -6px;
     height: 2px;
     width: 100%;
-    border-radius: 2px;
-    background: var(--color-accretion);
+    background: var(--color-ink);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s var(--ease-out-quint);

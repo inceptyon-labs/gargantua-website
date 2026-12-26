@@ -1,9 +1,5 @@
 # Product
 
-## Register
-
-brand
-
 ## Users
 
 Developer and power-user Mac owners deciding whether to install Gargantua. They arrive from Homebrew search, GitHub, Hacker News, a Nolan-naming wink, or word of mouth. They are skeptical of cleaner apps because the category is full of opaque "1,000 junk files found" black boxes and subscription gloss. They read fast, distrust marketing language, and check the GitHub repo before they trust a claim. Their job on this page: decide in under a minute whether this tool is trustworthy enough to run against their filesystem, then get it installed via Homebrew. Secondary audience: privacy-conscious prosumers who care about telemetry and open source.

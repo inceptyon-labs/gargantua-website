@@ -8,7 +8,7 @@ import backgrounditems from "../assets/screenshots/backgrounditems.png";
 const modules = [
   {
     name: "Deep Clean",
-    desc: "Browser and app caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, and local Time Machine snapshots, all rule-driven.",
+    desc: "Browser and app caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, local Time Machine snapshots, and what old editor extensions and JetBrains versions leave behind.",
     icon: `<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 4.8 7 3.6c-.29 1.2-1.14 2.43-2.29 3.46S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05Z"/><path d="M12.56 6.6A11 11 0 0 0 14 3.6c.44 1.2 1.3 2.42 2.46 3.45S18 11.1 18 12.25c0 2.22-1.8 4.05-4 4.05"/>`,
   },
   {
@@ -18,12 +18,12 @@ const modules = [
   },
   {
     name: "Developer Tools",
-    desc: "Tool-native previews for Homebrew, Docker, Xcode simulators, pnpm, Go, and Cargo.",
+    desc: "Tool-native previews for Homebrew, Docker, Xcode simulators, npm, pnpm, Yarn, Go, and Cargo.",
     icon: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/>`,
   },
   {
     name: "Smart Uninstaller",
-    desc: "Removes an app plus the launch agents, preferences, and support files it leaves behind.",
+    desc: "Removes an app plus the launch agents, preferences, and support files it leaves behind. Offers the vendor's own signed uninstaller first when there is one, and removes editor extensions too.",
     icon: `<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>`,
   },
   {
@@ -48,7 +48,7 @@ const modules = [
   },
   {
     name: "Background Items",
-    desc: "Audit the launch agents, daemons, and login items that start with your Mac.",
+    desc: "Audit the launch agents, daemons, and login items that start with your Mac. Flags orphans, suspicious paths, and items a vendor switched back on after you disabled them.",
     icon: `<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>`,
   },
   {
@@ -63,18 +63,28 @@ const modules = [
   },
   {
     name: "App Updater",
-    desc: "Finds newer releases of your apps from Sparkle feeds, Homebrew, and the Mac App Store. An update installs only if its checksum, signature, team ID, and Gatekeeper all check out.",
+    desc: "Finds newer releases of your apps from Sparkle feeds, Homebrew, and the Mac App Store. An update installs only if its checksum, signature, team ID, and Gatekeeper all check out. Update All and optional daily checks included.",
     icon: `<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 8v5l3 2"/>`,
   },
   {
     name: "AI Models",
-    desc: "A review-only profile for downloaded LLM and diffusion model storage, where re-downloads are costly.",
+    desc: "Review-only cleanup for downloaded models, listed one by one across Ollama, Hugging Face, LM Studio, ComfyUI, and others, because re-downloads are costly.",
     icon: `<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>`,
   },
   {
     name: "Scheduled Scans",
     desc: "launchd-backed background scans on an interval or cron, with skip-on-battery.",
     icon: `<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>`,
+  },
+  {
+    name: "Custom Rules and Profiles",
+    desc: "Add your own YAML rules and choose which categories each profile scans. Your rules survive app updates and can never rate a file safe.",
+    icon: `<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 12v6"/><path d="M9 15h6"/>`,
+  },
+  {
+    name: "Menu Bar Widget",
+    desc: "Reclaimable space, last scan, and a quick scan from the menu bar, without opening the main window.",
+    icon: `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M15 6.5h3"/>`,
   },
 ];
 

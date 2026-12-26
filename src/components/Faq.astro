@@ -4,23 +4,19 @@
 const faqs = [
   {
     q: "Is it actually free, or is that a trial?",
-    a: "Building from source is free forever under AGPL-3.0, and that binary is fully unlocked, no trial, no nag. Scans always run free even in the prebuilt app. The $19 one-time license only unlocks the execution of destructive cleanups in that prebuilt build.",
+    a: "Building from source is free forever under AGPL-3.0, and that binary is fully unlocked, no trial, no nag. The prebuilt app starts with a 14-day trial of everything. After that, scans stay free and the $19 one-time license unlocks cleanups and App Updater installs.",
   },
   {
     q: "What does the cloud AI actually send?",
-    a: "Nothing, unless you turn it on. The default explainer is rule-based and needs no network. If you enable cloud AI with your own Anthropic key (stored in the macOS Keychain), it sends paths, sizes, and classifications only. File-content snippets stay off until you flip an explicit toggle, and they are capped at 4 KB and redacted for tokens and keys. There is a hard monthly spend cap.",
+    a: "Nothing, unless you turn it on. The default explainer is rule-based and needs no network. If you enable cloud AI with your own key (stored in the macOS Keychain), it sends each finding's name, path, size, dates, and rule details to the provider you picked. File-content snippets stay off until you flip an explicit toggle, and they are capped at 4 KB. Text that looks like a token or key is masked before anything is sent. Anthropic usage has a hard monthly spend cap; other providers bill you directly.",
   },
   {
     q: "Can it delete something it shouldn't?",
-    a: "The trust layer is built to stop exactly that. A bundled protected-roots policy hard-blocks cleanup at sensitive locations regardless of any rule, and no model, local or cloud, can lower a rating. Cleanup prefers the Trash over permanent delete, and every destructive attempt is written to an audit log.",
+    a: "The trust layer is built to stop exactly that. A bundled protected-roots policy hard-blocks cleanup at sensitive locations regardless of any rule, and no model, local or cloud, can lower a rating. Findings in use by a running process or launchd job are held for review. Cleanup prefers the Trash over permanent delete, and every destructive attempt is written to an audit log.",
   },
   {
     q: "How do I uninstall it?",
     a: "It is a standard Mac app. Remove it with `brew uninstall --cask gargantua`, or drag it to the Trash. Gargantua's own Smart Uninstaller can also clean up the support files and launch agents an app leaves behind, including its own.",
-  },
-  {
-    q: "Does it phone home?",
-    a: "No. There is no telemetry and no analytics. The default engine runs entirely on your Mac, and local MLX inference, if you enable it, never leaves the device.",
   },
   {
     q: "Which Macs does it run on?",

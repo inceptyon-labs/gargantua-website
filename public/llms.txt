@@ -16,7 +16,7 @@
 ## Pricing
 
 - **Build from source:** free forever. `swift build` produces a fully unlocked binary with every feature.
-- **Prebuilt app:** scans are always free. A one-time license ($29, $19 at launch pricing) unlocks one-click execution of destructive cleanups and App Updater installs in the signed, notarized build with Sparkle auto-updates and scheduled background scans.
+- **Prebuilt app:** signed, notarized, with Sparkle auto-updates. Starts with a 14-day trial of everything. After that, scans stay free and a one-time license ($29, $19 at launch pricing) unlocks one-click execution of destructive cleanups and App Updater installs.
 
 ## Safety model
 
@@ -30,22 +30,25 @@
 
 ## Features
 
-- **Deep Clean:** caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, local Time Machine snapshots
+- **Deep Clean:** caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, local Time Machine snapshots, leftover editor extension folders, settings from old JetBrains and Android Studio versions
 - **Dev Purge:** a scan locked to developer artifacts
-- **Developer Tools:** tool-native cleanup for Homebrew, Docker, Xcode simulators, pnpm, Go, and Cargo (runs each tool's own commands)
-- **Smart Uninstaller:** removes an app plus its launch agents, preferences, and support files
+- **Developer Tools:** tool-native cleanup for Homebrew, Docker, Xcode simulators, npm, pnpm, Yarn, Go, and Cargo (runs each tool's own commands)
+- **Smart Uninstaller:** removes an app plus its launch agents, preferences, and support files; offers to run the vendor's own signed uninstaller first; also removes editor extensions
 - **Duplicate Finder** (fclones), **File Health** (czkawka), **File Organizer**, **Disk Explorer** treemap of Home, the boot volume, or any folder
 - **AI Tool History:** transcripts, logs, and session stores from Claude Code, Codex, Gemini CLI, Cursor, and others, including stores for deleted projects; age-gated, review-only
-- **App Updater:** finds newer releases from Sparkle feeds, Homebrew casks, and the Mac App Store; installs only after checksum, signature, Developer ID team, and Gatekeeper checks pass
-- **Background Items:** audit launch agents, daemons, and login items
-- **Processes**, **AI Models** storage review, **Scheduled Scans** via launchd
+- **App Updater:** finds newer releases from Sparkle feeds, Homebrew casks, and the Mac App Store; installs only after checksum, signature, Developer ID team, and Gatekeeper checks pass; Update All and optional daily checks
+- **Background Items:** audit launch agents, daemons, and login items; flags orphans, suspicious paths, and items a vendor re-enabled
+- **AI Models:** review-only cleanup of downloaded models, listed individually for Ollama, Hugging Face, LM Studio, ComfyUI, and others
+- **Custom Rules and Profiles:** your own YAML rules, never rated safe, plus profiles that choose which categories are scanned
+- **Processes**, **Scheduled Scans** via launchd, **Menu Bar Widget** with reclaimable space and a quick scan
 
 ## AI explanations
 
 - **Template (default):** plain-language explanations from rule metadata; no model, no network.
 - **Local MLX (opt-in):** a small Llama model on Apple Silicon, about 700 MB.
-- **Cloud (opt-in):** bring your own Anthropic key, stored in the macOS Keychain. Sends paths, sizes, and classifications only, with a monthly spend cap.
+- **Cloud (opt-in):** bring your own Anthropic key, or use any OpenAI-compatible endpoint, including a local Ollama or LM Studio. Keys are stored in the macOS Keychain. Sends each finding's name, path, size, dates, and rule details; file excerpts only if you allow them. Anthropic usage has a monthly spend cap.
 - **Claude Code agent (opt-in):** hand a scan to the Claude Code CLI. The agent runs without shell or file tools and can only propose; nothing is removed until you approve it in the app.
+- **Codex (opt-in):** runs the Codex CLI in a read-only sandbox and returns a written report.
 
 ## MCP server
 

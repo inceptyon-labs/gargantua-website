@@ -16,7 +16,7 @@
 ## Pricing
 
 - **Build from source:** free forever. `swift build` produces a fully unlocked binary with every feature.
-- **Prebuilt app:** signed, notarized, with Sparkle auto-updates. Starts with a 14-day trial of everything. After that, scans stay free and a one-time license ($29, $19 at launch pricing) unlocks one-click execution of destructive cleanups and App Updater installs.
+- **Prebuilt app:** signed, notarized, with Sparkle auto-updates. Starts with a 14-day trial of everything. After that, scans stay free and a $19 one-time license unlocks one-click execution of destructive cleanups and App Updater installs.
 
 ## Safety model
 
@@ -32,7 +32,7 @@
 
 - **Deep Clean:** caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, local Time Machine snapshots, leftover editor extension folders, settings from old JetBrains and Android Studio versions
 - **Dev Purge:** a scan locked to developer artifacts
-- **Developer Tools:** tool-native cleanup for Homebrew, Docker, Xcode simulators, npm, pnpm, Yarn, Go, and Cargo (runs each tool's own commands)
+- **Developer Tools:** tool-native cleanup for Homebrew, Docker, Xcode simulators, npm, pnpm, Yarn, and Go (runs each tool's own commands). Cargo's cleanup command is nightly-only, so Gargantua deletes Cargo's extracted caches itself
 - **Smart Uninstaller:** removes an app plus its launch agents, preferences, and support files; offers to run the vendor's own signed uninstaller first; also removes editor extensions
 - **Duplicate Finder** (fclones), **File Health** (czkawka), **File Organizer**, **Disk Explorer** treemap of Home, the boot volume, or any folder
 - **AI Tool History:** transcripts, logs, and session stores from Claude Code, Codex, Gemini CLI, Cursor, and others, including stores for deleted projects; age-gated, review-only
@@ -55,7 +55,7 @@
 Gargantua runs a local Model Context Protocol server that Claude, Claude Code, or Cursor can connect to.
 
 - Read-only tools, always available: `scan` (always a dry run), `analyze`, `explain`, `status`, `list_profiles`, `list_background_items`, `list_app_updates`
-- Destructive tool: `clean`. It accepts only item IDs from a prior scan, posts a cancellable notification first, is rate limited, and requires `include_review: true` for review items, which only ever go to the Trash. The SSE transport requires a bearer token.
+- Destructive tool: `clean`. It accepts only item IDs from a prior scan, posts a cancellable notification first, is rate limited, and requires `include_review: true` for review items, which only ever go to the Trash. The SSE transport binds to localhost by default; opening it to the local network requires a bearer token.
 - Protected paths are rejected before any tool runs.
 - Docs: https://github.com/inceptyon-labs/gargantua#mcp-server
 

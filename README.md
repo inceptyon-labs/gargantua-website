@@ -16,7 +16,7 @@ differentiation story — rule provenance, a three-tier safety classification AI
 MCP agent automation, local-first and telemetry-free — with the credibility a developer needs
 and none of the gloss the cleaner category trades in.
 
-Primary CTA: `brew install --cask gargantua`. GitHub and license purchase are secondary paths.
+Primary CTA: `brew install --cask inceptyon-labs/tap/gargantua`. GitHub and license purchase are secondary paths.
 
 ## The app
 
@@ -30,8 +30,7 @@ agent-controlled cleanup — lives here:
 Install it:
 
 ```bash
-brew tap inceptyon-labs/tap
-brew install --cask gargantua
+brew install --cask inceptyon-labs/tap/gargantua
 ```
 
 Apple Silicon, macOS 14 (Sonoma) or newer.

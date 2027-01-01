@@ -12,16 +12,16 @@ import accretion from "../assets/hero/accretion.png";
           <canvas class="accretion-canvas" aria-hidden="true"></canvas>
         </div>
       </div>
-      <div class="motion-control"><button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button></div>
+      <div class="motion-control"><button id="motion-toggle" type="button">Pause motion</button></div>
       <div class="hero-copy">
         <h1 id="hero-title" class="t-hero">Clean your Mac with<br />rules you can read.</h1>
-        <p class="t-body-lg description">A native macOS cleaner for developers. It clears caches, build artifacts, and app remnants, and ties every file to a named safety rule.</p>
+        <p class="t-body-lg description">Gargantua is an open source Mac cleaner for developers. It clears caches, build artifacts, and app remnants, and shows why it flagged each file.</p>
         <div class="install-command"><CopyCommand lines={["brew install --cask inceptyon-labs/tap/gargantua"]} /></div>
         <div class="secondary-links">
-          <a href="https://github.com/inceptyon-labs/gargantua/releases">Download DMG</a>
+          <a class="download" href="https://github.com/inceptyon-labs/gargantua/releases/latest">Download DMG</a>
           <a href="https://github.com/inceptyon-labs/gargantua">View source</a>
         </div>
-        <ul class="trust"><li>AGPL-3.0</li><li>Telemetry-free</li><li>Apple Silicon, macOS 14+</li></ul>
+        <ul class="trust"><li>Open source (AGPL-3.0)</li><li>No telemetry in the app</li><li>Apple Silicon, macOS 14+</li></ul>
       </div>
     <figure
       class="mx-auto mt-16 w-full max-w-[960px]"
@@ -29,14 +29,16 @@ import accretion from "../assets/hero/accretion.png";
       <div
         class="overflow-hidden rounded-xl border border-edge bg-surface-1"
       >
+        <a href={dashboard.src} target="_blank" rel="noopener">
         <Image
           src={dashboard}
           alt="Gargantua's dashboard after a triage scan: disk 92% used, 153 GB reclaimable, and next actions ranked by how much space each would free"
           widths={[760, 960, 1440, 1920]}
           sizes="(max-width: 1000px) 100vw, 960px"
           class="block w-full"
-          loading="lazy"
+          loading="eager"
         />
+        </a>
       </div>
       <figcaption class="t-caption mt-3 text-center">
         The dashboard ranks next actions by how much space each would free.
@@ -49,7 +51,7 @@ import accretion from "../assets/hero/accretion.png";
   .motion-control { position: absolute; top: 80px; right: max(24px, calc((100vw - 1116px) / 2)); z-index: 1; }
   .motion-control button { padding: 6px 9px; color: var(--color-ink-2); font-size: .75rem; cursor: pointer; }
   .motion-control button:hover { color: var(--color-ink); }
-  .art-entrance { width: min(1000px, 100vw); margin: 0 auto; height: clamp(210px, 24vw, 270px); position: relative; mix-blend-mode: screen; animation: arrive 1s cubic-bezier(.16,1,.3,1) both; }
+  .art-entrance { width: min(1000px, 100vw); left: 50%; translate: -50%; height: clamp(210px, 24vw, 270px); position: relative; mix-blend-mode: screen; animation: arrive 1s cubic-bezier(.16,1,.3,1) both; }
   .accretion-scene { width: 100%; aspect-ratio: 2048 / 683; position: absolute; left: 50%; top: 50%; translate: -50% -50%; transform: translateY(var(--scroll-shift, 0px)); }
   .accretion-scene img { display: block; width: 100%; height: auto; mix-blend-mode: screen; }
   .accretion-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
@@ -59,16 +61,18 @@ import accretion from "../assets/hero/accretion.png";
   h1 { margin: 36px 0 0; }
   .description { margin: 22px auto 0; max-width: 56ch; text-wrap: balance; }
   .install-command { max-width: 510px; margin: 26px auto 0; text-align: left; }
-  .secondary-links { display: flex; justify-content: center; gap: 24px; margin-top: 17px; font-size: .875rem; }
+  .secondary-links { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 17px; font-size: .875rem; }
   .secondary-links a { color: var(--color-accent-bright); padding: 4px 0; }
   .secondary-links a:hover { color: var(--color-ink); }
+  .secondary-links .download { padding: 9px 16px; border: 1px solid var(--color-edge-em); border-radius: 6px; background: var(--color-surface-3); color: var(--color-ink); font-weight: 500; }
+  .secondary-links .download:hover { background: var(--color-surface-4); }
   .trust { padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; list-style: none; margin: 20px 0 0; color: var(--color-ink-3); font-size: .75rem; }
   @keyframes arrive { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
   @keyframes copy-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   @media (max-width: 640px) {
     .hero { padding: 68px 18px 64px; }
     .motion-control { top: 68px; right: 10px; }
-    .art-entrance { width: 140vw; left: 50%; margin-left: -70vw; height: 205px; }
+    .art-entrance { width: 140vw; height: 205px; }
     h1 { margin-top: 20px; }
     .description { font-size: 1rem; }
   }
@@ -95,7 +99,6 @@ import accretion from "../assets/hero/accretion.png";
     const stopped = paused || reduced.matches;
     renderer?.setRunning(!stopped && visible && !document.hidden);
     toggle.textContent = reduced.matches ? "Reduced motion" : paused ? "Play motion" : "Pause motion";
-    toggle.setAttribute("aria-pressed", String(stopped));
     toggle.disabled = reduced.matches;
     if (stopped) scene.style.removeProperty("--scroll-shift");
   };

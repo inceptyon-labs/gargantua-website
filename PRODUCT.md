@@ -18,7 +18,7 @@ Primary CTA: install via Homebrew. License purchase and GitHub are secondary pat
 
 ## Positioning
 
-Every file Gargantua flags traces to a public, named rule with a safety rating that AI can explain but never lower. The headline is "Clean your Mac with rules you can read."
+Gargantua's cleanup rules are public YAML files, and every finding gets a safety rating that AI can explain but never lower. Duplicate Finder, File Health, and AI Tool History use built-in scanners instead of rules, so don't say every file traces to a rule. The headline is "Clean your Mac with rules you can read."
 
 Agent control over MCP and developer-tool cleanup support that claim; they don't lead. Other Mac cleaners now list MCP servers, so never say Gargantua is the only one.
 
@@ -33,11 +33,10 @@ Agent control over MCP and developer-tool cleanup support that claim; they don't
 
 - Apple Silicon only, macOS 14 or later.
 - Ratings are `safe`, `review`, and `protected`. Use those words exactly.
-- A source build is free and fully unlocked under AGPL-3.0. The prebuilt app has a 14-day trial; after that, scans stay free and a $19 one-time license unlocks cleanups and App Updater installs. $19 is the regular price, not a sale.
+- A source build is free and fully unlocked under AGPL-3.0. The prebuilt app has a 14-day trial; after that, scans stay free and a $19 one-time license unlocks cleanups and app update installs. $19 is the regular price, not a sale.
 - No telemetry. AI is optional, and the default explanations need no model or network.
 - Cargo is the exception to "runs each tool's own command": Gargantua deletes Cargo's extracted caches itself, because `cargo clean gc` is nightly-only.
 - Over MCP, a bearer token is required only when the server is opened to the LAN, not on localhost.
-- Through 0.5.5, items trashed by hand in Disk Explorer are not in the audit log. The fix is on the app's `main` branch; keep the exception in the copy until it ships.
 
 ## Brand Personality
 

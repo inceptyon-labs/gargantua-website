@@ -78,7 +78,7 @@ export async function createAccretionRenderer(scene: HTMLElement) {
   const canvas = scene.querySelector<HTMLCanvasElement>("canvas")!;
   const image = scene.querySelector<HTMLImageElement>("img")!;
   await image.decode();
-  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) throw new Error("WebGL is unavailable");
 
   const compile = (type: number, source: string) => {

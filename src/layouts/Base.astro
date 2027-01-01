@@ -1,18 +1,88 @@
 ---
 import "../styles/global.css";
+import dashboard from "../assets/screenshots/dashboard.png";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = "Gargantua: clean your Mac with rules you can read",
-  description = "A native macOS cleaner for developers. Every file it removes traces to a named rule with a safe, review, or protected rating. Open source, telemetry-free, agent-drivable over MCP.",
+  title = "Gargantua: open source Mac cleaner with rules you can read",
+  description = "A native Mac cleaner for developers, open source and telemetry-free. Every cleanup rule is public YAML with a safe, review, or protected rating.",
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL("/og.png", Astro.site).href;
+
+const org = { "@id": "https://inceptyon.io/#organization" };
+const software = { "@id": `${Astro.site}#software` };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...org,
+      name: "Inceptyon Labs",
+      legalName: "Inceptyon Labs LLC",
+      url: "https://inceptyon.io/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://inceptyon.io/inceptyon-labs.png",
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        "https://github.com/inceptyon-labs",
+        "https://apps.apple.com/us/developer/inceptyon-labs-llc/id1844744303",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${Astro.site}#website`,
+      url: Astro.site,
+      name: "Gargantua",
+      inLanguage: "en",
+      publisher: org,
+      about: software,
+    },
+    {
+      "@type": "SoftwareApplication",
+      ...software,
+      name: "Gargantua",
+      url: Astro.site,
+      description,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "macOS 14 or later",
+      processorRequirements: "Apple Silicon",
+      license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      downloadUrl: "https://github.com/inceptyon-labs/gargantua/releases/latest",
+      screenshot: new URL(dashboard.src, Astro.site),
+      image: ogImage,
+      sameAs: ["https://github.com/inceptyon-labs/gargantua"],
+      author: org,
+      publisher: org,
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Build from source",
+          price: 0,
+          priceCurrency: "USD",
+          url: `${Astro.site}#pricing`,
+        },
+        {
+          "@type": "Offer",
+          name: "One-time license for the prebuilt app",
+          price: 19,
+          priceCurrency: "USD",
+          url: `${Astro.site}#pricing`,
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -22,12 +92,15 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="48x48" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#14161A" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gargantua" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -38,6 +111,7 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a

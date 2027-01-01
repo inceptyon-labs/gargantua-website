@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found: Gargantua" description="This page doesn't exist." noindex>
+  {/* No Nav or Footer: their links are anchors on the home page. */}
+  <main id="main" class="mx-auto max-w-[1180px] px-5 py-32 sm:px-8">
+    <h1 class="t-display">This page doesn't exist.</h1>
+    <p class="t-body-lg mt-5">
+      <a href="/" class="text-accent-bright transition-colors hover:text-ink">Go to the Gargantua home page</a>
+    </p>
+  </main>
+</Base>

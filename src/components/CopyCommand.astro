@@ -50,12 +50,14 @@ const payload = copyText ?? lines.join("\n");
     </svg>
     <span data-copy-label>Copy</span>
   </button>
+  <span class="sr-only" role="status" data-copy-status></span>
 </div>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>("[data-copy-trigger]").forEach(
     (btn) => {
       const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+      const status = btn.parentElement?.querySelector<HTMLElement>("[data-copy-status]");
       const original = label?.textContent ?? "Copy";
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy-text") ?? "";
@@ -78,8 +80,10 @@ const payload = copyText ?? lines.join("\n");
         }
         if (label) {
           label.textContent = "Copied";
+          if (status) status.textContent = "Copied";
           window.setTimeout(() => {
             label.textContent = original;
+            if (status) status.textContent = "";
           }, 1600);
         }
       });

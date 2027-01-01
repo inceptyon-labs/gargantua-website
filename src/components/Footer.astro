@@ -14,11 +14,13 @@ const columns = [
   {
     title: "Resources",
     links: [
-      { label: "MCP server", href: "https://github.com/inceptyon-labs/gargantua#mcp-server", external: true },
+      { label: "MCP server", href: "#mcp" },
+      { label: "Questions", href: "#faq" },
       { label: "Safety model", href: "https://github.com/inceptyon-labs/gargantua#safety-model", external: true },
       { label: "Contributing", href: "https://github.com/inceptyon-labs/gargantua/blob/main/CONTRIBUTING.md", external: true },
       { label: "Security", href: "https://github.com/inceptyon-labs/gargantua/blob/main/SECURITY.md", external: true },
       { label: "Privacy", href: "https://github.com/inceptyon-labs/gargantua/blob/main/PRIVACY.md", external: true },
+      { label: "Support", href: "mailto:support@inceptyon.io" },
     ],
   },
 ];
@@ -32,7 +34,7 @@ const columns = [
           <BrandMark size={26} withWordmark />
         </a>
         <p class="t-body mt-4 max-w-[34ch] text-ink-3">
-          A native macOS cleaner that scans, classifies, and explains before it
+          An open source Mac cleaner that scans, classifies, and explains before it
           removes anything.
         </p>
       </div>
@@ -40,17 +42,17 @@ const columns = [
       {
         columns.map((col) => (
           <nav aria-label={col.title}>
-            <h2 class="t-label">
+            <p class="t-label">
               {col.title}
-            </h2>
-            <ul class="mt-4 space-y-2.5">
+            </p>
+            <ul class="mt-3 space-y-0.5">
               {col.links.map((link) => (
                 <li>
                   <a
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
-                    class="text-sm text-ink-2 transition-colors hover:text-ink"
+                    class="inline-block py-1 text-sm text-ink-2 transition-colors hover:text-ink"
                   >
                     {link.label}
                   </a>
@@ -63,7 +65,7 @@ const columns = [
     </div>
 
     <p class="t-caption mt-12 border-t border-edge-soft pt-6">
-      © 2026 <a href="https://inceptyon.io/" class="text-ink-2 transition-colors hover:text-ink">Inceptyon Labs LLC</a>. Released under AGPL-3.0.
+      © {new Date().getFullYear()} <a href="https://inceptyon.io/" class="text-ink-2 transition-colors hover:text-ink">Inceptyon Labs LLC</a>. Released under AGPL-3.0.
     </p>
   </div>
 </footer>

@@ -33,19 +33,20 @@ const tools = [
 ];
 ---
 
-<section class="border-b border-edge-soft bg-void-deep py-20 sm:py-28">
+<section id="dev-tools" class="scroll-mt-20 border-b border-edge-soft bg-void-deep py-20 sm:py-28">
   <div class="mx-auto grid max-w-[1180px] gap-x-16 gap-y-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.45fr]">
     <div>
       <h2 class="t-display">It runs your tools’ own cleanup commands.</h2>
       <p class="t-body-lg measure mt-5">
         Docker and Homebrew know which of their files are still in use, so
-        Gargantua asks them instead of deleting their folders. You see a preview
+        Developer Tools runs their own cleanup commands. You see a preview
         first, and a command runs only when you confirm it.
       </p>
       <p class="t-body measure mt-4">
         Cargo is the exception. Its cache cleanup command is still nightly-only,
         so Gargantua removes the extracted registry sources and git checkouts
-        itself.
+        itself. Deep Clean works by rule instead, so it can also clear folders
+        such as Homebrew's download cache.
       </p>
     </div>
 

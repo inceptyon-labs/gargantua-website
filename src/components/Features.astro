@@ -11,7 +11,7 @@ const groups = [
     modules: [
       {
         name: "Deep Clean",
-        desc: "Browser and app caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, local Time Machine snapshots, and what old editor extensions and JetBrains versions leave behind.",
+        desc: "Browser and app caches, logs, temp files, Trash, installers, language build caches, Final Cut render files, and what old editor extensions and JetBrains versions leave behind.",
       },
       {
         name: "Smart Uninstaller",
@@ -64,12 +64,16 @@ const groups = [
         desc: "Previews and runs cleanup for Homebrew, Docker, Xcode simulators, npm, pnpm, Yarn, Go, and Cargo.",
       },
       {
-        name: "Dev Purge",
+        name: "Dev Artifact Purge",
         desc: "A narrow scope locked to developer artifacts, so a routine sweep can't widen into a full scan.",
       },
       {
-        name: "App Updater",
-        desc: "Finds newer releases of your apps from Sparkle feeds, Homebrew, and the Mac App Store. An update installs only if its checksum, signature, team ID, and Gatekeeper all check out. Has Update All and optional daily checks.",
+        name: "Agent Run",
+        desc: "Hands a scan to Claude Code or Codex on your Mac. The agent can only propose, and nothing is removed until you approve it.",
+      },
+      {
+        name: "App Updates",
+        desc: "Finds newer releases of your apps from Sparkle feeds, Homebrew, and the Mac App Store. Direct downloads must pass signature, developer, and Gatekeeper checks, plus a checksum when the source publishes one. Apps managed by Homebrew update through brew. Has Update All and optional daily checks.",
       },
     ],
   },
@@ -78,7 +82,7 @@ const groups = [
     modules: [
       {
         name: "Custom Rules and Profiles",
-        desc: "Add your own YAML rules and choose which categories each profile scans. Your rules survive app updates and can never rate a file safe.",
+        desc: "Add your own YAML rules and choose which categories each profile scans. Your rules survive app updates and can never rate a file safe. A separate Advanced Commands profile can delete local Time Machine snapshots.",
       },
       {
         name: "Scheduled Scans",
@@ -114,7 +118,7 @@ const shots = [
 
 <section id="features" class="scroll-mt-20 border-b border-edge-soft bg-void py-20 sm:py-28">
   <div class="mx-auto max-w-[1180px] px-5 sm:px-8">
-    <h2 class="t-display">What it does.</h2>
+    <h2 class="t-display">What Gargantua does.</h2>
     <p class="t-body-lg measure mt-5">
       It cleans the places a developer's Mac fills up: Xcode data,
       package-manager caches, Docker leftovers, app support files, and
@@ -144,6 +148,7 @@ const shots = [
       {
         shots.map((shot) => (
           <figure class={shot.lead ? "md:row-span-2" : undefined}>
+            <a href={shot.src.src} target="_blank" rel="noopener">
             <Image
               src={shot.src}
               alt={shot.alt}
@@ -152,6 +157,7 @@ const shots = [
               class="block w-full rounded-lg border border-edge"
               loading="lazy"
             />
+            </a>
             <figcaption class="t-caption mt-2.5">{shot.caption}</figcaption>
           </figure>
         ))
